@@ -1,0 +1,9 @@
+---
+const { items } = Astro.props;
+---
+
+<ul class="chips">
+  {items.map(item => (
+    <li class="chip">{item}</li>
+  ))}
+</ul>

@@ -1,0 +1,14 @@
+---
+// 外部サイトを新しいタブで開くリンク。新しいタブで開くことを、アイコン（見た目）と読み上げ用のテキストで知らせる（portfolio#112、WCAG G201）
+import Icon from "./Icon.astro";
+
+// rel は noopener を必ず含める。Link 欄のように rel="me" などを足すときはここで渡す。
+// アイコンが別にあるタイル（Link 欄）などでは icon を false にして、読み上げ用のテキストだけにする
+const { href, rel = "noopener", icon = true, class: className } = Astro.props;
+---
+
+<a href={href} target="_blank" rel={rel} class={className}>
+  <slot />
+  {icon && <Icon name="openInNew" class="external-link-icon" />}
+  <span class="sr-only">（新しいタブで開きます）</span>
+</a>

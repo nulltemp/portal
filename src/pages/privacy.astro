@@ -1,0 +1,106 @@
+---
+// 当サイトのことだけを書く。各サービスは、それぞれのサイトに自前のプライバシーポリシーを持つ。
+// GA・AdSense などの外部サービスに送る情報や、ブラウザに保存するデータを変えたら、本文と最終更新日を見直す
+import PageLayout from "../layouts/PageLayout.astro";
+import ExternalLink from "../components/ExternalLink.astro";
+import {
+  CONTACT_FORM_URL,
+  SITE_HOST,
+  SITE_NAME,
+  absoluteUrl
+} from "../data/site.js";
+---
+
+<PageLayout
+  title="プライバシーポリシー | nulltemp"
+  description={`${SITE_NAME}（${SITE_HOST}）のプライバシーポリシーです。`}
+  heading="プライバシーポリシー"
+  ads={false}
+>
+  <div class="card-text prose">
+    <h2>適用範囲</h2>
+    <p>
+      本プライバシーポリシーは、nulltemp が運営する {SITE_NAME}（
+      <a href="/">{absoluteUrl("/")}</a>
+      、以下「当サイト」）に適用されます。運営者については
+      <a href="/about/">このサイトについて</a>をご覧ください。
+    </p>
+
+    <h2>アクセス解析ツールについて</h2>
+    <p>
+      当サイトでは、Googleによるアクセス解析ツール「Googleアナリティクス」を利用しています。
+    </p>
+    <p>
+      このGoogleアナリティクスはトラフィックデータの収集のためにCookieを使用しています。このトラフィックデータは匿名で収集されており、個人を特定するものではありません。
+    </p>
+    <p>
+      この機能はCookieを無効にすることで収集を拒否することが出来ますので、お使いのブラウザの設定をご確認ください。また、
+      <ExternalLink href="https://tools.google.com/dlpage/gaoptout">
+        Googleアナリティクス オプトアウト アドオン
+      </ExternalLink>
+      を利用することでも収集を無効にできます。
+    </p>
+    <p>
+      Googleによるデータの取り扱いについては、
+      <ExternalLink href="https://policies.google.com/technologies/partner-sites">
+        Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用
+      </ExternalLink>
+      をご確認ください。
+    </p>
+
+    <h2>広告の配信について</h2>
+    <p>
+      当サイトでは、第三者配信の広告サービス「Google AdSense」を利用しています。
+    </p>
+    <p>
+      Googleなどの第三者配信事業者は、Cookieを使用して、ユーザーが当サイトや他のウェブサイトに過去にアクセスした際の情報に基づいて広告を配信します。Googleが広告Cookieを使用することにより、Googleやそのパートナーは当サイトや他のサイトへのアクセス情報に基づいて、適切な広告をユーザーに表示できます。
+    </p>
+    <p>
+      ユーザーは、
+      <ExternalLink href="https://adssettings.google.com/">
+        Googleの広告設定
+      </ExternalLink>
+      でパーソナライズ広告を無効にできます。また、
+      <ExternalLink href="https://www.aboutads.info/choices/">
+        www.aboutads.info
+      </ExternalLink>
+      にアクセスすれば、パーソナライズ広告に使われる第三者配信事業者のCookieを無効にすることもできます。
+    </p>
+    <p>
+      Googleによる広告でのCookieの使用については、
+      <ExternalLink href="https://policies.google.com/technologies/ads">
+        広告 – ポリシーと規約 – Google
+      </ExternalLink>
+      をご確認ください。
+    </p>
+
+    <h2>お問い合わせについて</h2>
+    <p>
+      当サイトのお問い合わせフォームはGoogleフォームを利用しています。お問い合わせの際に入力いただいた情報は、お問い合わせへの回答のためにのみ利用し、法令に基づく場合を除き、第三者に提供することはありません。
+    </p>
+    <p>
+      お問い合わせは
+      <ExternalLink href={CONTACT_FORM_URL}>お問い合わせフォーム</ExternalLink>
+      からお送りください。本プライバシーポリシーに関するお問い合わせも、同じフォームで受け付けます。
+    </p>
+
+    <h2>免責事項</h2>
+    <p>
+      当サイトに掲載している情報の正確性・安全性には可能な限り配慮していますが、その内容を保証するものではありません。当サイトの利用によって生じた損害等について、一切の責任を負いかねますのでご了承ください。
+    </p>
+    <p>
+      また、当サイトからリンクしている外部サイトで提供される情報・サービス等についても、一切の責任を負いません。
+    </p>
+
+    <h2>プライバシーポリシーの変更について</h2>
+    <p>
+      本プライバシーポリシーの内容は、必要に応じて予告なく変更することがあります。変更後の内容は本ページに掲載した時点から効力を生じるものとします。
+    </p>
+
+    <p class="policy-dates">
+      制定日：2026年10月24日
+      <br />
+      最終更新日：2026年12月12日
+    </p>
+  </div>
+</PageLayout>

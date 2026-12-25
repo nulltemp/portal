@@ -1,0 +1,21 @@
+---
+import categories from "../data/categories.js";
+import { displayDate, isoDate } from "../lib/posts.js";
+
+const { post } = Astro.props;
+const { date, updated, category, draft } = post.data;
+---
+
+<p class="post-meta">
+  {draft && <span class="draft-label">下書き</span>}
+  <time datetime={isoDate(date)}>{displayDate(date)}</time>
+  {updated && (
+    <span>
+      （更新：
+      <time datetime={isoDate(updated)}>{displayDate(updated)}</time>）
+    </span>
+  )}
+  <a href={`/blog/category/${category}/`} class="plain-link">
+    {categories[category]}
+  </a>
+</p>

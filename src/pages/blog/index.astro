@@ -1,0 +1,36 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import CategoryNav from "../../components/CategoryNav.astro";
+import PostList from "../../components/PostList.astro";
+import { absoluteUrl } from "../../data/site.js";
+import { getPosts } from "../../lib/posts.js";
+
+const posts = await getPosts();
+const title = "ブログ | nulltemp's portfolio";
+const description =
+  "プログラマ nulltemp のブログです。個人開発の記録や、調べたことのメモを載せています。";
+---
+
+<PageLayout
+  title={title}
+  description={description}
+  heading="ブログ"
+  jsonLd={{
+    "@type": "Blog",
+    url: absoluteUrl("/blog/"),
+    name: title,
+    description,
+    inLanguage: "ja"
+  }}
+>
+  <div class="card-text">
+    <CategoryNav posts={posts} />
+    {posts.length === 0 && <p>記事はまだありません。</p>}
+    <PostList posts={posts} heading="h2" />
+    <p class="more">
+      <a href="/rss.xml" class="plain-link">
+        RSS
+      </a>
+    </p>
+  </div>
+</PageLayout>

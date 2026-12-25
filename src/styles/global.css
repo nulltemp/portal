@@ -1,0 +1,678 @@
+/*
+ * サイト全体のスタイル。Vue 3 + Vuetify 4 で作っていたときの見た目（Material Design のカードと余白）に寄せている。
+ * 色は変数にまとめ、OS のダークモードでは暗い配色に切り替える（portfolio#146）。片方の配色にしか合わない色を直接書かない。
+ */
+:root {
+  color-scheme: light dark;
+  --background: #fff;
+  --surface: #fff;
+  --text: rgb(0 0 0 / 0.87);
+  --muted-text: rgb(0 0 0 / 0.6);
+  --divider: rgb(0 0 0 / 0.12);
+  --chip: #e0e0e0;
+  --code: #f5f5f5;
+  --primary: #1867c0;
+  --on-primary: #fff;
+  --app-bar: #f5f5f5;
+  --app-bar-text: #000;
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #121212;
+    --surface: #212121;
+    --text: #fff;
+    --muted-text: rgb(255 255 255 / 0.7);
+    --divider: rgb(255 255 255 / 0.12);
+    --chip: #424242;
+    --code: #121212;
+    --primary: #2196f3;
+    --on-primary: #000;
+    --app-bar: #272727;
+    --app-bar-text: #fff;
+  }
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* 固定のアプリバーに、移動先の欄が隠れないようにする */
+  scroll-padding-top: 64px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+ul {
+  margin: 0;
+}
+
+/* 移動先として受け取るフォーカスには枠を出さない */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.icon {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: currentColor;
+}
+
+.external-link-icon {
+  width: 0.875em;
+  height: 0.875em;
+  margin-left: 0.2em;
+  vertical-align: -0.1em;
+}
+
+/* リンク・ボタン */
+a {
+  color: var(--primary);
+}
+
+.plain-link {
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.plain-link:hover,
+.plain-link:focus-visible {
+  text-decoration: underline;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 4px;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.button:hover,
+.button[aria-current] {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.button.tonal {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.button.primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--card-shadow);
+}
+
+/* 共通の枠 */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  padding: 8px 16px;
+  background: #fff;
+  color: #000;
+  border: 2px solid #1976d2;
+  border-radius: 4px;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 64px;
+  background: var(--app-bar);
+  color: var(--app-bar-text);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 2px 6px 2px rgb(0 0 0 / 0.15);
+}
+
+.app-bar-nav {
+  display: none;
+}
+
+.app-bar-nav .button {
+  text-transform: uppercase;
+}
+
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  margin-left: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.site-title {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 20px 8px;
+  overflow: hidden;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.site-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ナビを横に並べる幅。SiteLayout.astro の matchMedia と揃える */
+@media (min-width: 900px) {
+  .menu-button {
+    display: none;
+  }
+
+  .app-bar-nav {
+    display: flex;
+  }
+}
+
+@media (max-width: 400px) {
+  .site-title {
+    font-size: 1.05rem;
+  }
+}
+
+#nav-drawer {
+  width: 256px;
+  max-width: 80vw;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--card-shadow);
+}
+
+#nav-drawer::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+
+/* 外側の幕のクリックと区別できるよう、中身で dialog を埋める */
+#nav-drawer nav {
+  min-height: 100%;
+}
+
+#nav-drawer ul {
+  padding: 8px;
+  list-style: none;
+}
+
+#nav-drawer a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  margin-bottom: 4px;
+  padding: 4px 16px;
+  border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+
+#nav-drawer a:hover,
+#nav-drawer a[aria-current] {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.site-footer {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  padding: 8px 16px;
+  background: #212121;
+  color: #fff;
+}
+
+.container {
+  max-width: 700px;
+  margin-inline: auto;
+  padding: 16px;
+}
+
+/* トップページの各欄のように、表や一覧が中心で横幅を使いたいところ */
+.container.wide {
+  max-width: 835px;
+}
+
+@media (min-width: 1545px) {
+  .container {
+    max-width: 832px;
+  }
+
+  .container.wide {
+    max-width: 932px;
+  }
+}
+
+/* カード */
+.card {
+  background: var(--surface);
+  border-radius: 4px;
+  box-shadow: var(--card-shadow);
+}
+
+.section-title {
+  padding: 37px 16px;
+  font-size: 2.0625rem;
+  line-height: 42px;
+}
+
+.page-title {
+  padding: 26px 16px;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.card-text {
+  padding: 0 16px 16px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  letter-spacing: 0.25px;
+}
+
+.card-title {
+  padding: 37px 16px;
+  font-size: 1.375rem;
+  line-height: 28px;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 52px;
+  padding: 8px;
+  font-size: 0.875rem;
+}
+
+.card-list {
+  display: grid;
+  gap: 32px;
+}
+
+/*
+ * カードの中の区切り（Skill の「使用技術」「IT資格」、Works の案件、記事の一覧）。カードの中にカードを重ねると
+ * 枠線と影が重なって見づらいので、見出しと余白・罫線で区切る（portfolio#66）
+ */
+.section-entry + .section-entry,
+.related-service {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--divider);
+}
+
+.section-entry-title {
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.subtitle {
+  margin: 12px 0 4px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.skill-group {
+  margin: 8px 0 2px;
+  font: inherit;
+}
+
+/* 左に名前、右に値を並べる一覧 */
+.content-list {
+  padding: 0;
+  list-style: none;
+}
+
+.content-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 4px 16px;
+}
+
+.content-list.flush li {
+  padding-inline: 0;
+}
+
+.content-list.flush:not(.dense) {
+  padding-block: 8px;
+}
+
+.content-list.compact li {
+  min-height: 40px;
+}
+
+.content-list.dense li {
+  min-height: 28px;
+  padding-block: 2px;
+}
+
+.item-title {
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.item-value {
+  flex: none;
+}
+
+.content-list-label {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: 16px;
+  color: var(--muted-text);
+}
+
+.profile-experience {
+  padding-block: 8px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  background: var(--chip);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.older-works {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--divider);
+}
+
+.older-works > summary {
+  padding: 8px 0;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.contact-button {
+  margin-top: 16px;
+}
+
+/* Link 欄 */
+.link-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 8px;
+  padding: 0 0 16px;
+  list-style: none;
+}
+
+.link-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 80px;
+  padding: 4px 0;
+  border-radius: 8px;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.link-item:hover .link-label,
+.link-item:focus-visible .link-label {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+/* ロゴが黒いので、どちらの配色でも明るい丸に載せる */
+.link-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  color: #616161;
+}
+
+.link-icon img {
+  object-fit: contain;
+}
+
+.link-icon .icon {
+  width: 32px;
+  height: 32px;
+}
+
+/* ブログ */
+.category-nav {
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.category-nav .chip[aria-current] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  color: var(--muted-text);
+}
+
+.post-meta + .prose {
+  margin-top: 24px;
+}
+
+.post-description {
+  margin-top: 8px;
+}
+
+.draft-label {
+  padding: 0 8px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}
+
+.more {
+  margin-top: 24px;
+}
+
+.policy-dates {
+  text-align: right;
+  color: var(--muted-text);
+}
+
+/* 文章（このサイトについて・プライバシーポリシー・記事の本文） */
+.prose {
+  font-size: 1rem;
+  line-height: 1.9;
+  letter-spacing: 0.25px;
+  overflow-wrap: anywhere;
+}
+
+.prose h2 {
+  margin: 2rem 0 0.75rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--divider);
+  font-size: 1.25rem;
+}
+
+.prose h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.prose :is(p, ul, ol, table, pre, blockquote) {
+  margin: 0 0 1rem;
+}
+
+.prose :is(ul, ol) {
+  padding-left: 1.5rem;
+}
+
+.prose li > :is(ul, ol) {
+  margin-bottom: 0;
+}
+
+.prose blockquote {
+  padding-left: 1rem;
+  border-left: 4px solid var(--divider);
+  color: var(--muted-text);
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.prose :is(th, td) {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--divider);
+  font-weight: 400;
+  text-align: left;
+}
+
+.prose thead th {
+  font-weight: 500;
+}
+
+.prose tbody th {
+  width: 8em;
+  white-space: nowrap;
+}
+
+.prose :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--chip);
+  font-size: 0.875em;
+}
+
+.prose td > code {
+  white-space: nowrap;
+}
+
+.prose pre {
+  padding: 16px;
+  overflow-x: auto;
+  border: 1px solid var(--divider);
+  border-radius: 4px;
+  background: var(--code);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-wrap: normal;
+}
+
+/* コードの色分け（astro.config.js の shikiConfig）を OS の配色に合わせる */
+.prose pre span {
+  color: var(--shiki-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  .prose pre span {
+    color: var(--shiki-dark);
+  }
+}

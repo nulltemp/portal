@@ -1,3 +1,70 @@
 # portal
 
-nulltemp のポートフォリオとブログを合わせたポータルサイト。
+nulltemp のポートフォリオとブログを合わせたポータルサイト。Astro で作り、全ページを静的な HTML に書き出して Cloudflare Pages で配信しています。
+
+## 必要なもの
+
+- Node.js 24 以上（`.node-version`）
+- npm
+
+## 開発
+
+```
+npm install       # 依存パッケージのインストール
+npm run dev       # 開発サーバー（http://127.0.0.1:4321。下書きも表示）
+npm run build     # 全ページを静的 HTML に書き出して dist/ に出力
+npm run serve     # ビルド結果のプレビュー（http://127.0.0.1:4233）
+npm run lint      # ESLint と Prettier（--fix 付き。リポジトリ全体が対象）
+```
+
+## 記事を書く
+
+`src/content/blog/` に Markdown ファイルを1つ足すと、ファイル名が URL になります（`my-post.md` → `/blog/my-post/`）。一覧・カテゴリ・RSS・サイトマップ・トップの新着には自動で載ります。
+
+```
+---
+title: 記事のタイトル
+description: 一覧と検索結果に出る短い説明
+date: 2026-12-25
+category: development   # src/data/categories.js のキー
+service: proc-quest     # 任意。関連するサービス（src/data/services.js の id）
+updated: 2026-12-31     # 任意。更新日
+draft: true             # 任意。true の間は本番に出ない
+---
+
+本文
+```
+
+必須の項目を書き忘れたり、無いカテゴリを書いたりすると、ビルドが失敗します。下書きは開発サーバーと Cloudflare Pages のプレビューには表示されます。リポジトリは公開なので、下書きも GitHub では読めます。
+
+## テスト
+
+UI テストは Playwright です（`tests/e2e/`）。テストのたびに `npm run build` と `npm run serve` が走り、書き出した `dist/` に対してデスクトップとモバイル（Pixel 7）で実行します。ポートは兄弟サイトの E2E と重ならない 4233 です。テストは `tests/e2e/fixtures.js` の `test`・`expect` を使い、外部への通信を止め、ページのエラーがあれば失敗にします。アクセシビリティの自動テスト（axe-core）も含みます。
+
+```
+npx playwright install chromium   # 初回と、@playwright/test の版を上げたとき。ブラウザをダウンロードする
+npm test                          # テストを実行
+npm run test:ui                   # Playwright の UI モードで実行
+```
+
+GitHub Actions（`.github/workflows/ci.yml`）が PR と、`main` への push のたびに Lint（警告も失敗にする）とテストを実行します。
+
+`@playwright/test` は入れたブラウザと版を合わせるため、正確な版で固定しています。
+
+## ブランチ
+
+- `main` がデフォルトブランチです。作業の PR と Dependabot の更新 PR は `main` に向けて出し、CI が通ってからマージします。
+- `main` を Cloudflare Pages の本番のブランチにする前提です（`src/data/site.js` の `PRODUCTION_BRANCH`）。
+
+## サイトの URL を変えるとき
+
+`src/data/site.js` の `SITE_URL` だけを直します。canonical・OGP・サイトマップ・RSS・robots.txt・本文中のドメイン名・計測と広告を出すホスト名は、すべてここから決まります。`public/og.png` の絵にはドメイン名が入っているので、画像は作り直します。
+
+## デプロイ
+
+Cloudflare Pages で配信する前提です。
+
+- ビルドコマンド: `npm run build`
+- 出力ディレクトリ: `dist/`
+
+レスポンスヘッダーは `public/_headers`、リダイレクトは `public/_redirects` で指定しています。

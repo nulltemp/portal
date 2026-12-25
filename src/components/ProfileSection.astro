@@ -1,0 +1,26 @@
+---
+import Section from "./Section.astro";
+
+const experiences = [
+  { title: "バックエンド", value: "5年以上" },
+  { title: "フロントエンド", value: "2年程度" },
+  { title: "その他インフラ等", value: "必要に応じて" }
+];
+---
+
+<Section id="profile" title="Profile">
+  プログラマのnulltempです
+  <div class="profile-experience">
+    <div id="profile-experience" class="content-list-label">
+      経験
+    </div>
+    <ul class="content-list" aria-labelledby="profile-experience">
+      {experiences.map(({ title, value }) => (
+        <li>
+          <span class="item-title">{title}</span>
+          <span>{value}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

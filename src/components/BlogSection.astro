@@ -1,0 +1,15 @@
+---
+import Section from "./Section.astro";
+import PostList from "./PostList.astro";
+
+const { posts } = Astro.props;
+---
+
+<Section id="blog" title="Blog">
+  <PostList posts={posts} />
+  <p class="more">
+    <a href="/blog/" class="plain-link">
+      記事の一覧へ
+    </a>
+  </p>
+</Section>

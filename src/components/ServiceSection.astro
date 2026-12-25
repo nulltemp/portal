@@ -1,0 +1,21 @@
+---
+import Section from "./Section.astro";
+import ExternalLink from "./ExternalLink.astro";
+import services from "../data/services.js";
+---
+
+<Section id="service" title="Service">
+  <div class="card-list">
+    {services.map(({ title, url, description }) => (
+      <article class="card">
+        <h3 class="card-title">{title}</h3>
+        <p class="card-text">{description}</p>
+        <p class="card-actions">
+          <ExternalLink href={url} class="plain-link">
+            {url}
+          </ExternalLink>
+        </p>
+      </article>
+    ))}
+  </div>
+</Section>

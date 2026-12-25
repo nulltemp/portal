@@ -1,0 +1,19 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { CONTACT_FORM_URL } from "../data/site.js";
+---
+
+<Section id="contact" title="Contact">
+  <p>お問い合わせは、Google フォームからお送りください。</p>
+  <a
+    href={CONTACT_FORM_URL}
+    target="_blank"
+    rel="noopener"
+    class="button primary contact-button"
+  >
+    お問い合わせフォームを開く
+    <span class="sr-only">（新しいタブで開きます）</span>
+    <Icon name="openInNew" />
+  </a>
+</Section>

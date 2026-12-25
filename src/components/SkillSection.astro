@@ -1,0 +1,49 @@
+---
+import Section from "./Section.astro";
+import Chips from "./Chips.astro";
+import {
+  skills,
+  otherBackendSkills,
+  otherFrontendSkills,
+  qualifications,
+  otherQualifications
+} from "../data/skills.js";
+---
+
+<Section id="skill" title="Skill">
+  <section class="section-entry">
+    <h3 class="section-entry-title">使用技術</h3>
+    <ul class="content-list flush">
+      {skills.map(({ title, value }) => (
+        <li>
+          <span class="item-title">{title}</span>
+          <span>{value}</span>
+        </li>
+      ))}
+    </ul>
+    <h4 class="subtitle">その他（バックエンド）</h4>
+    {otherBackendSkills.map(({ title, skills }) => (
+      <>
+        <h5 class="skill-group">{title}</h5>
+        <Chips items={skills} />
+      </>
+    ))}
+    <h4 class="subtitle">その他（フロントエンド）</h4>
+    <Chips items={otherFrontendSkills} />
+  </section>
+  <section class="section-entry">
+    <h3 class="section-entry-title">IT資格</h3>
+    <ul class="content-list flush compact">
+      {qualifications.map(({ name, date }) => (
+        <li>
+          <span class="item-title">{name}</span>
+          <span class="item-value">{date}</span>
+        </li>
+      ))}
+    </ul>
+    <h4 class="subtitle">その他資格</h4>
+    <Chips
+      items={otherQualifications.map(({ name, date }) => `${name} ${date}`)}
+    />
+  </section>
+</Section>

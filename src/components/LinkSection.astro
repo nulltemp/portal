@@ -1,0 +1,37 @@
+---
+import Section from "./Section.astro";
+import ExternalLink from "./ExternalLink.astro";
+import Icon from "./Icon.astro";
+import github from "../assets/GitHub-Mark-120px-plus.png";
+import qiita from "../assets/qiita-favicon.png";
+import x from "../assets/x-logo.svg";
+import blog from "../assets/hatenablog-logo.svg";
+import links from "../data/links.js";
+
+// アイコン画像のあるリンク（無いものは共通のリンクアイコン）
+const images = { github, qiita, x, blog };
+---
+
+<Section id="link" title="Link">
+  <ul class="link-list">
+    {links.map(({ id, title, url }) => (
+      <li>
+        <ExternalLink
+          href={url}
+          rel="me noopener noreferrer"
+          icon={false}
+          class="link-item"
+        >
+          <span class="link-icon">
+            {images[id] ? (
+              <img src={images[id].src} alt="" width="36" height="36" />
+            ) : (
+              <Icon name="link" />
+            )}
+          </span>
+          <span class="link-label">{title}</span>
+        </ExternalLink>
+      </li>
+    ))}
+  </ul>
+</Section>
