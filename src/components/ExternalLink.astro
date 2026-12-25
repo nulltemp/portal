@@ -5,10 +5,12 @@ import Icon from "./Icon.astro";
 // rel は noopener を必ず含める。Link 欄のように rel="me" などを足すときはここで渡す。
 // アイコンが別にあるタイル（Link 欄）などでは icon を false にして、読み上げ用のテキストだけにする
 const { href, rel = "noopener", icon = true, class: className } = Astro.props;
+// 中身を改行して書いても、下線の付いた空白がリンクの前後に出ないようにする
+const content = (await Astro.slots.render("default")).trim();
 ---
 
 <a href={href} target="_blank" rel={rel} class={className}>
-  <slot />
+  <Fragment set:html={content} />
   {icon && <Icon name="openInNew" class="external-link-icon" />}
   <span class="sr-only">（新しいタブで開きます）</span>
 </a>
