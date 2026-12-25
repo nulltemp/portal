@@ -1,0 +1,132 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import ExternalLink from "../components/ExternalLink.astro";
+import services from "../data/services.js";
+import person from "../data/person.js";
+import { findLink } from "../data/links.js";
+import { SITE_HOST, absoluteUrl } from "../data/site.js";
+
+// 「技術情報の発信」に載せるリンク。表示するテキストは URL からスキームと末尾のスラッシュを除いたもの
+const publishing = [
+  { id: "blog", label: "ブログ" },
+  { id: "qiita", label: "Qiita" },
+  {
+    id: "github",
+    label: "GitHub",
+    note: "（一部のサービスのソースコードを公開しています）"
+  }
+].map(({ id, label, note = "" }) => {
+  const { url } = findLink(id);
+  return {
+    label,
+    url,
+    text: url.replace(/^https:\/\//, "").replace(/\/$/, ""),
+    note
+  };
+});
+
+const title = "このサイトについて | nulltemp's portfolio";
+const description = `${SITE_HOST} の運営者情報と、このサイトの目的、公開しているWebサービス、お問い合わせ先、プライバシーポリシーについてのご案内です。`;
+---
+
+<PageLayout
+  title={title}
+  description={description}
+  heading="このサイトについて"
+  jsonLd={{
+    "@type": "AboutPage",
+    url: absoluteUrl("/about/"),
+    name: title,
+    description,
+    inLanguage: "ja",
+    mainEntity: person
+  }}
+>
+  <div class="card-text prose">
+    <p>
+      {SITE_HOST} は、プログラマの nulltemp
+      が個人で運営しているサイトです。自分のスキルや職務経歴を紹介するポートフォリオと、個人で開発したWebサービスの公開を目的としています。
+    </p>
+
+    <h2>運営者</h2>
+    <table>
+      <tbody>
+        <tr>
+          <th>運営者</th>
+          <td>nulltemp</td>
+        </tr>
+        <tr>
+          <th>職業</th>
+          <td>プログラマ</td>
+        </tr>
+        <tr>
+          <th>主な分野</th>
+          <td>
+            バックエンド開発（Java・Spring Framework
+            など）、フロントエンド開発（Vue.js など）
+          </td>
+        </tr>
+        <tr>
+          <th>連絡先</th>
+          <td>
+            <a href="/#contact">お問い合わせフォーム</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      スキル・資格・職務経歴の詳細は、<a href="/#profile">トップページ</a>
+      に掲載しています。
+    </p>
+
+    <h2>公開しているサービス</h2>
+    <p>
+      {SITE_HOST}
+      のサブドメインで、次のWebサービスを公開しています。どれも登録不要・無料で、ブラウザからすぐに使えます。
+    </p>
+    <ul>
+      {services.map(({ title, url, description }) => (
+        <li>
+          <ExternalLink href={url}>{title}</ExternalLink>：{description}
+        </li>
+      ))}
+    </ul>
+
+    <h2>技術情報の発信</h2>
+    <p>開発で調べたことや作ったものについては、次のサイトで発信しています。</p>
+    <ul>
+      {publishing.map(({ label, url, text, note }) => (
+        <li>
+          {label}：<ExternalLink href={url}>{text}</ExternalLink>
+          {note}
+        </li>
+      ))}
+    </ul>
+
+    <h2>このサイトの作り</h2>
+    <p>
+      このサイトは Astro
+      で作り、各ページを静的なHTMLとして書き出して、Cloudflare Pages
+      で公開しています。JavaScript
+      はスマートフォンのメニューなどにしか使っていないので、表示が速く、検索エンジンにも内容が伝わりやすい構成です。
+    </p>
+
+    <h2>お問い合わせ</h2>
+    <p>
+      サイトや各サービスについてのご質問、不具合のご報告、ご要望は、
+      <a href="/#contact">お問い合わせフォーム</a>
+      からお送りください。個人で運営しているため、お返事にお時間をいただく場合や、内容によってはお答えできない場合があります。
+    </p>
+
+    <h2>プライバシーポリシー・広告・免責事項</h2>
+    <p>
+      当サイト（{SITE_HOST}）では、アクセス解析のために Google
+      アナリティクスを、広告の配信のために第三者配信の広告サービス「Google
+      AdSense」を利用しています。取得する情報とその扱い、広告の配信、免責事項については、
+      <a href="/privacy/">プライバシーポリシー</a>をご覧ください。
+    </p>
+    <p>
+      各サービスのプライバシーポリシーは、それぞれのサイトに掲載しています。
+    </p>
+  </div>
+</PageLayout>

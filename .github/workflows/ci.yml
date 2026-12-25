@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  # main へのマージも検査する。PR を続けてマージした後の組み合わせは PR の CI では確かめられないため
+  push:
+    branches: [main]
+  pull_request:
+
+# 同じブランチ・PR で新しい push があったら、古い実行は止める
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - run: npm ci
+
+      # npm run lint は --fix 付きなので、CI では修正せずに検査だけする。prettier の警告も残さないよう、警告でも失敗にする（portfolio#131）
+      # 対象はリポジトリ全体（astro.config.js・eslint.config.js も含む。除外は eslint.config.js の ignores、portfolio#140）
+      - name: Lint
+        run: npx eslint --max-warnings 0 .
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      # playwright.config.js の webServer が npm run build してから dist/ を配信するので、ビルドの確認も兼ねる
+      - name: Build and UI tests
+        run: npm test
+
+      # 失敗して再試行したテストのトレースが test-results/ に残る（npx playwright show-trace で開ける）
+      - name: Upload test results
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 7

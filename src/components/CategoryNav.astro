@@ -1,0 +1,35 @@
+---
+import categories from "../data/categories.js";
+
+// posts は全カテゴリの記事。記事のあるカテゴリだけを並べる
+const { posts, current } = Astro.props;
+const used = Object.keys(categories).filter(category =>
+  posts.some(post => post.data.category === category)
+);
+const items = [
+  { href: "/blog/", title: "すべて", isCurrent: !current },
+  ...used.map(category => ({
+    href: `/blog/category/${category}/`,
+    title: categories[category],
+    isCurrent: category === current
+  }))
+];
+---
+
+{used.length > 0 && (
+  <nav aria-label="カテゴリ">
+    <ul class="chips category-nav">
+      {items.map(({ href, title, isCurrent }) => (
+        <li>
+          <a
+            href={href}
+            class="chip"
+            aria-current={isCurrent ? "page" : undefined}
+          >
+            {title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

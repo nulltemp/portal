@@ -1,0 +1,15 @@
+---
+// トップページの 1 つの欄。ナビから移ったときに欄へフォーカスが移るよう tabindex を付ける（portfolio#155）
+const { id, title } = Astro.props;
+---
+
+<section id={id} class="section" tabindex="-1">
+  <div class="container wide">
+    <div class="card">
+      <h2 class="section-title">{title}</h2>
+      <div class="card-text">
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>

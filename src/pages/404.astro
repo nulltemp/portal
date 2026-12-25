@@ -1,0 +1,24 @@
+---
+// dist/404.html になり、Cloudflare Pages が存在しない URL にステータス 404 で返す
+import PageLayout from "../layouts/PageLayout.astro";
+import Icon from "../components/Icon.astro";
+---
+
+<PageLayout
+  title="ページが見つかりません | nulltemp's portfolio"
+  heading="ページが見つかりません"
+  noindex
+>
+  <p class="card-text">
+    お探しのページは、移動または削除されたか、URLが間違っている可能性があります。
+  </p>
+  <p class="card-actions">
+    <a href="/" class="button tonal">
+      <Icon name="home" />
+      トップページへ
+    </a>
+    <a href="/#service" class="button">
+      サービス一覧
+    </a>
+  </p>
+</PageLayout>

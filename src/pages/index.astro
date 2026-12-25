@@ -1,0 +1,40 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import ProfileSection from "../components/ProfileSection.astro";
+import LinkSection from "../components/LinkSection.astro";
+import SkillSection from "../components/SkillSection.astro";
+import WorkSection from "../components/WorkSection.astro";
+import ServiceSection from "../components/ServiceSection.astro";
+import BlogSection from "../components/BlogSection.astro";
+import ContactSection from "../components/ContactSection.astro";
+import person from "../data/person.js";
+import { SITE_NAME, absoluteUrl } from "../data/site.js";
+import { getPosts } from "../lib/posts.js";
+
+// Blog 欄に並べる新着記事の数。記事が無いあいだは欄ごと出さない
+const LATEST_POSTS = 3;
+const posts = (await getPosts()).slice(0, LATEST_POSTS);
+---
+
+<SiteLayout
+  title="nulltemp's portfolio | プログラマ nulltemp のポートフォリオ"
+  description="プログラマ nulltemp のポートフォリオサイトです。バックエンド・フロントエンド開発のスキル、IT資格、職務経歴、個人開発のWebサービスを掲載しています。"
+  ogTitle={SITE_NAME}
+  ogDescription="プログラマ nulltemp のポートフォリオサイトです。スキル、職務経歴、個人開発のWebサービスを掲載しています。"
+  ogType="profile"
+  jsonLd={{
+    "@type": "ProfilePage",
+    url: absoluteUrl("/"),
+    name: SITE_NAME,
+    inLanguage: "ja",
+    mainEntity: person
+  }}
+>
+  <ProfileSection />
+  <LinkSection />
+  <SkillSection />
+  <WorkSection />
+  <ServiceSection />
+  {posts.length > 0 && <BlogSection posts={posts} />}
+  <ContactSection />
+</SiteLayout>

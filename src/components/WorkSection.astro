@@ -1,0 +1,22 @@
+---
+import Section from "./Section.astro";
+import WorkEntry from "./WorkEntry.astro";
+import { works } from "../data/works.js";
+
+// 最初から開いて見せる案件の数。残りは「以前の案件」に折りたたむ（portfolio#66）
+const RECENT_WORKS = 3;
+const recentWorks = works.slice(0, RECENT_WORKS);
+const olderWorks = works.slice(RECENT_WORKS);
+---
+
+<Section id="work" title="Works">
+  {recentWorks.map(work => (
+    <WorkEntry work={work} />
+  ))}
+  <details class="older-works">
+    <summary>以前の案件（{olderWorks.length}件）</summary>
+    {olderWorks.map(work => (
+      <WorkEntry work={work} />
+    ))}
+  </details>
+</Section>

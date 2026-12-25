@@ -1,0 +1,32 @@
+---
+import PageLayout from "../../../layouts/PageLayout.astro";
+import CategoryNav from "../../../components/CategoryNav.astro";
+import PostList from "../../../components/PostList.astro";
+import categories from "../../../data/categories.js";
+import { getPosts } from "../../../lib/posts.js";
+
+// 記事のあるカテゴリだけページを作る
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const used = new Set(posts.map(post => post.data.category));
+  return [...used].map(category => ({ params: { category } }));
+}
+
+const { category } = Astro.params;
+const name = categories[category];
+const posts = await getPosts();
+---
+
+<PageLayout
+  title={`${name}の記事 | nulltemp's portfolio`}
+  description={`nulltemp のブログの、カテゴリ「${name}」の記事の一覧です。`}
+  heading={`${name}の記事`}
+>
+  <div class="card-text">
+    <CategoryNav posts={posts} current={category} />
+    <PostList
+      posts={posts.filter(post => post.data.category === category)}
+      heading="h2"
+    />
+  </div>
+</PageLayout>

@@ -1,0 +1,22 @@
+---
+// Works 欄の案件 1 件。カードを重ねず、見出しと余白で区切る（portfolio#66）
+import Chips from "./Chips.astro";
+
+const { work } = Astro.props;
+---
+
+<article class="section-entry">
+  <h3 class="section-entry-title">{work.title}</h3>
+  <h4 class="subtitle">主な担当内容</h4>
+  <ul class="content-list flush dense">
+    {work.contents.map(content => (
+      <li>
+        <span class="item-title">{content}</span>
+      </li>
+    ))}
+  </ul>
+  <h4 class="subtitle">期間</h4>
+  <p class="work-period">{work.period}</p>
+  <h4 class="subtitle">主な使用技術</h4>
+  <Chips items={work.technologies} />
+</article>

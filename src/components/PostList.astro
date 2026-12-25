@@ -1,0 +1,18 @@
+---
+import PostMeta from "./PostMeta.astro";
+
+// heading は記事のタイトルの見出しレベル
+const { posts, heading: Heading = "h3" } = Astro.props;
+---
+
+{posts.map(post => (
+  <article class="section-entry">
+    <Heading class="section-entry-title">
+      <a href={`/blog/${post.id}/`} class="plain-link">
+        {post.data.title}
+      </a>
+    </Heading>
+    <PostMeta post={post} />
+    <p class="post-description">{post.data.description}</p>
+  </article>
+))}

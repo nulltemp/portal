@@ -1,0 +1,62 @@
+---
+import { render } from "astro:content";
+import PageLayout from "../../layouts/PageLayout.astro";
+import ExternalLink from "../../components/ExternalLink.astro";
+import PostMeta from "../../components/PostMeta.astro";
+import person from "../../data/person.js";
+import services from "../../data/services.js";
+import { getPosts, isoDate } from "../../lib/posts.js";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, description, date, updated } = post.data;
+const { Content } = await render(post);
+const service = services.find(({ id }) => id === post.data.service);
+---
+
+<PageLayout
+  title={`${title} | nulltemp's portfolio`}
+  description={description}
+  ogTitle={title}
+  ogType="article"
+  heading={title}
+  jsonLd={{
+    "@type": "BlogPosting",
+    url: new URL(Astro.url.pathname, Astro.site).href,
+    headline: title,
+    description,
+    datePublished: isoDate(date),
+    dateModified: isoDate(updated ?? date),
+    inLanguage: "ja",
+    author: person
+  }}
+>
+  <article class="card-text">
+    <PostMeta post={post} />
+    <div class="prose">
+      <Content />
+    </div>
+    {service && (
+      <aside class="related-service" aria-labelledby="related-service">
+        <h2 id="related-service" class="section-entry-title">
+          関連するサービス
+        </h2>
+        <p>
+          <ExternalLink href={service.url} class="plain-link">
+            {service.title}
+          </ExternalLink>
+        </p>
+        <p>{service.description}</p>
+      </aside>
+    )}
+    <p class="more">
+      <a href="/blog/" class="plain-link">
+        記事の一覧へ
+      </a>
+    </p>
+  </article>
+</PageLayout>
