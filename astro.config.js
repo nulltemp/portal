@@ -1,4 +1,5 @@
 import { defineConfig } from "astro/config";
+import cms from "./cms.js";
 import { SITE_URL } from "./src/data/site.js";
 
 // https://docs.astro.build/ja/reference/configuration-reference/
@@ -6,6 +7,8 @@ export default defineConfig({
   site: SITE_URL,
   // 全ページを /about/index.html の形で静的に書き出し、URL は末尾スラッシュ付きに揃える
   output: "static",
+  // 記事の管理画面。開発サーバーにだけ付く
+  integrations: [cms()],
   trailingSlash: "always",
   build: {
     format: "directory",
