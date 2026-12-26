@@ -5,7 +5,7 @@
 export const SITE_URL = "https://nulltemp.com";
 export const SITE_HOST = new URL(SITE_URL).host;
 
-// Cloudflare Pages の本番のブランチ。これ以外のブランチのプレビューには下書きの記事も出す
+// Cloudflare Workers の本番のブランチ。これ以外のブランチのプレビューには下書きの記事も出す
 export const PRODUCTION_BRANCH = "main";
 
 export const SITE_NAME = "nulltemp's portfolio";

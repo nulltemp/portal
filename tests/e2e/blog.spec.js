@@ -76,8 +76,8 @@ test.describe("ブログ", () => {
         env: {
           ...process.env,
           SHOW_DRAFTS: "",
-          CF_PAGES: "1",
-          CF_PAGES_BRANCH: PRODUCTION_BRANCH
+          WORKERS_CI: "1",
+          WORKERS_CI_BRANCH: PRODUCTION_BRANCH
         },
         stdio: "pipe"
       });

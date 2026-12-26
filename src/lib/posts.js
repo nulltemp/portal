@@ -1,13 +1,13 @@
 import { getCollection } from "astro:content";
 import { PRODUCTION_BRANCH } from "../data/site.js";
 
-// 下書き（draft: true）は、開発サーバーと Cloudflare Pages のプレビュー（本番以外のブランチ）と
+// 下書き（draft: true）は、開発サーバーと Cloudflare Workers のプレビュー（本番以外のブランチ）と
 // SHOW_DRAFTS=1 を付けたビルド（UI テスト）でだけ出す。本番のビルドには含めない
 const showDrafts =
   import.meta.env.DEV ||
   process.env.SHOW_DRAFTS === "1" ||
-  (process.env.CF_PAGES === "1" &&
-    process.env.CF_PAGES_BRANCH !== PRODUCTION_BRANCH);
+  (process.env.WORKERS_CI === "1" &&
+    process.env.WORKERS_CI_BRANCH !== PRODUCTION_BRANCH);
 
 // 公開する記事を新しい順に返す
 export async function getPosts() {

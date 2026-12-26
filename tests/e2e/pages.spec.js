@@ -229,7 +229,7 @@ test.describe("Google アナリティクス・AdSense", () => {
     });
   }
 
-  // Cloudflare Pages は存在しない URL に dist/404.html を返す。コンテンツのない画面なので広告は読み込まない（portfolio#105）
+  // Cloudflare Workers は存在しない URL に dist/404.html を返す。コンテンツのない画面なので広告は読み込まない（portfolio#105）
   test("本番のホスト名でも 404 ページでは AdSense を読み込まない", async ({
     page,
     baseURL

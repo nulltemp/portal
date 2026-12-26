@@ -109,7 +109,7 @@ const current = href => (Astro.url.pathname === href ? "page" : undefined);
     )}
 
     <!-- Google Analytics（gtag.js）と Google AdSense は本番のホスト名（site.js の SITE_URL）でだけ読み込む。
-         開発サーバー・UI テスト・Cloudflare Pages のプレビューは計測せず、広告も出さない。
+         開発サーバー・UI テスト・Cloudflare Workers のプレビューは計測せず、広告も出さない。
          AdSense は ads が false のページ（404・プライバシーポリシー）でも読み込まない（portfolio#105） -->
     <script is:inline define:vars={{ productionHost: SITE_HOST, ads }}>
       /* global productionHost, ads */
