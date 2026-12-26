@@ -79,10 +79,10 @@ GitHub Actions（`.github/workflows/ci.yml`）が PR と、`main` への push �
 Cloudflare Workers の静的ファイル配信を使います（サーバーのコードはありません）。設定は `cloudflare.config.ts`、Cloudflare 側のビルド設定は次のとおりです。
 
 - 本番のブランチ: `main`
-- ビルドコマンド: `npx cf build`
-- デプロイコマンド: `npx cf deploy --prebuilt`
-- プレビューのコマンド（`main` 以外のブランチ）: `npx cf previews deploy --prebuilt`
+- ビルドコマンド: 空欄（次の2つがそれぞれビルドも行う）
+- デプロイコマンド: `npx cf deploy`
+- プレビューのコマンド（`main` 以外のブランチ）: `npx cf previews deploy`
 
-デプロイの前に中身だけ確かめるには `npx cf build && npx cf deploy --prebuilt --dry-run` を実行します。
+デプロイの前に中身だけ確かめるには `npx cf deploy --dry-run` を実行します。
 
 レスポンスヘッダーは `public/_headers`、リダイレクトは `public/_redirects` で指定しています。
