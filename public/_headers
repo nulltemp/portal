@@ -1,4 +1,4 @@
-# Cloudflare Pages のレスポンスヘッダー（https://developers.cloudflare.com/pages/configuration/headers/）
+# Cloudflare Workers のレスポンスヘッダー（https://developers.cloudflare.com/workers/static-assets/headers/）
 # GA・AdSense があるため、スクリプトや通信を制限する CSP は付けていない（portfolio#53）。
 # 埋め込み（iframe）だけを禁じる frame-ancestors は何も妨げないので付ける。<meta> の CSP では効かないためヘッダーで指定する（portfolio#135）。
 # X-Frame-Options は frame-ancestors を解釈しない古いブラウザ向けに残す。

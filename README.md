@@ -1,6 +1,6 @@
 # portal
 
-nulltemp のポートフォリオとブログを合わせたポータルサイト。Astro で作り、全ページを静的な HTML に書き出して Cloudflare Pages で配信しています。
+nulltemp のポートフォリオとブログを合わせたポータルサイト。Astro で作り、全ページを静的な HTML に書き出して Cloudflare Workers で配信しています。
 
 ## 必要なもの
 
@@ -49,7 +49,7 @@ draft: true             # 任意。true の間は本番に出ない
 本文
 ```
 
-必須の項目を書き忘れたり、無いカテゴリを書いたりすると、ビルドが失敗します。下書きは開発サーバーと Cloudflare Pages のプレビューには表示されます。リポジトリは公開なので、下書きも GitHub では読めます。
+必須の項目を書き忘れたり、無いカテゴリを書いたりすると、ビルドが失敗します。下書きは開発サーバーと Cloudflare Workers のプレビューには表示されます。リポジトリは公開なので、下書きも GitHub では読めます。
 
 ## テスト
 
@@ -68,7 +68,7 @@ GitHub Actions（`.github/workflows/ci.yml`）が PR と、`main` への push �
 ## ブランチ
 
 - `main` がデフォルトブランチです。作業の PR と Dependabot の更新 PR は `main` に向けて出し、CI が通ってからマージします。
-- `main` を Cloudflare Pages の本番のブランチにする前提です（`src/data/site.js` の `PRODUCTION_BRANCH`）。
+- `main` が Cloudflare Workers の本番のブランチです（`src/data/site.js` の `PRODUCTION_BRANCH`）。
 
 ## サイトの URL を変えるとき
 
@@ -76,9 +76,13 @@ GitHub Actions（`.github/workflows/ci.yml`）が PR と、`main` への push �
 
 ## デプロイ
 
-Cloudflare Pages で配信する前提です。
+Cloudflare Workers の静的ファイル配信を使います（サーバーのコードはありません）。設定は `cloudflare.config.ts`、Cloudflare 側のビルド設定は次のとおりです。
 
-- ビルドコマンド: `npm run build`
-- 出力ディレクトリ: `dist/`
+- 本番のブランチ: `main`
+- ビルドコマンド: `npx cf build`
+- デプロイコマンド: `npx cf deploy --prebuilt`
+- プレビューのコマンド（`main` 以外のブランチ）: `npx cf previews deploy --prebuilt`
+
+デプロイの前に中身だけ確かめるには `npx cf build && npx cf deploy --prebuilt --dry-run` を実行します。
 
 レスポンスヘッダーは `public/_headers`、リダイレクトは `public/_redirects` で指定しています。

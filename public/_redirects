@@ -1,4 +1,4 @@
-# Cloudflare Pages のリダイレクト（https://developers.cloudflare.com/pages/configuration/redirects/）
+# Cloudflare Workers のリダイレクト（https://developers.cloudflare.com/workers/static-assets/redirects/）
 # 2026-11-26 に削除したサービス紹介ページ（/services/*/、portfolio#97）の旧 URL を、各サービスのサイトへ転送する（portfolio#101）。
 # 末尾スラッシュなしの URL も来るので、両方の形を書く。
 
