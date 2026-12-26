@@ -68,7 +68,7 @@ test.describe("ブログ", () => {
   }
 
   // 下書きが本番に出ないことを、本番のブランチと同じ環境変数のビルドで確かめる
-  test("本番のビルドに下書きを含めない", async ({ isMobile }) => {
+  test("本番のビルドに下書きと管理画面を含めない", async ({ isMobile }) => {
     test.skip(isMobile, "画面の幅によらないので 1 回だけ");
     const outDir = mkdtempSync(join(tmpdir(), "portfolio-production-"));
     try {
@@ -83,6 +83,8 @@ test.describe("ブログ", () => {
       });
       expect(existsSync(join(outDir, "blog/index.html"))).toBe(true);
       expect(existsSync(join(outDir, "blog/markdown-sample"))).toBe(false);
+      // 管理画面（cms.js）は開発サーバーにだけ付く
+      expect(existsSync(join(outDir, "admin"))).toBe(false);
       for (const file of ["index.html", "blog/index.html", "rss.xml"]) {
         expect(readFileSync(join(outDir, file), "utf8")).not.toContain(
           "markdown-sample"
