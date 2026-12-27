@@ -8,7 +8,7 @@ const links = [
   // 今のブログはこのサイトの /blog/ なので、はてなブログは旧ブログと分かるようにする（#5）
   {
     id: "blog",
-    title: "Hatena Blog（旧ブログ）",
+    title: "旧ブログ（Hatena）",
     url: "https://nulltemp.hatenablog.com/"
   },
   { id: "lapras", title: "LAPRAS", url: "https://lapras.com/public/KQD5ZUC" },

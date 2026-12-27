@@ -1,7 +1,7 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
 import ExternalLink from "../components/ExternalLink.astro";
-import services from "../data/services.js";
+import { servicesOf } from "../data/services.js";
 import person from "../data/person.js";
 import { findLink } from "../data/links.js";
 import { SITE_HOST, absoluteUrl } from "../data/site.js";
@@ -79,18 +79,26 @@ const description = `${SITE_HOST} の運営者情報と、このサイトの目�
       に掲載しています。
     </p>
 
-    <h2>公開しているサービス</h2>
+    <h2>公開しているサービスとゲーム</h2>
     <p>
       {SITE_HOST}
-      のサブドメインで、次のWebサービスを公開しています。どれも登録不要・無料で、ブラウザからすぐに使えます。
+      のサブドメインで、次のWebサービスとゲームを公開しています。どれも登録不要・無料で、ブラウザからすぐに使えます。
     </p>
-    <ul>
-      {services.map(({ title, url, description }) => (
-        <li>
-          <ExternalLink href={url}>{title}</ExternalLink>：{description}
-        </li>
-      ))}
-    </ul>
+    {[
+      { kind: "service", heading: "サービス" },
+      { kind: "game", heading: "ゲーム" }
+    ].map(({ kind, heading }) => (
+      <>
+        <h3>{heading}</h3>
+        <ul>
+          {servicesOf(kind).map(({ title, url, description }) => (
+            <li>
+              <ExternalLink href={url}>{title}</ExternalLink>：{description}
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
 
     <h2>技術情報の発信</h2>
     <p>開発で調べたことや作ったものについては、次のサイトで発信しています。</p>

@@ -1,12 +1,15 @@
 ---
 import Section from "./Section.astro";
 import ExternalLink from "./ExternalLink.astro";
-import services from "../data/services.js";
+import { servicesOf } from "../data/services.js";
+
+// Service 欄（kind="service"）と Game 欄（kind="game"）。欄の id は kind と同じ
+const { kind, title: sectionTitle } = Astro.props;
 ---
 
-<Section id="service" title="Service">
+<Section id={kind} title={sectionTitle}>
   <div class="card-list">
-    {services.map(({ title, url, description }) => (
+    {servicesOf(kind).map(({ title, url, description }) => (
       <article class="card">
         <h3 class="card-title">{title}</h3>
         <p class="card-text">{description}</p>

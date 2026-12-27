@@ -235,6 +235,13 @@ a {
   }
 }
 
+/* ナビの項目が多いので、狭い幅では間を詰めてサイト名が切れないようにする（#6） */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .app-bar-nav .button {
+    padding-inline: 8px;
+  }
+}
+
 @media (max-width: 400px) {
   .site-title {
     font-size: 1.05rem;

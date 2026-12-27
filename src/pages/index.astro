@@ -18,9 +18,9 @@ const posts = (await getPosts()).slice(0, LATEST_POSTS);
 
 <SiteLayout
   title="nulltemp's portfolio | プログラマ nulltemp のポートフォリオ"
-  description="プログラマ nulltemp のポートフォリオサイトです。バックエンド・フロントエンド開発のスキル、IT資格、職務経歴、個人開発のWebサービスを掲載しています。"
+  description="プログラマ nulltemp のポートフォリオサイトです。バックエンド・フロントエンド開発のスキル、IT資格、職務経歴、個人開発のWebサービスとゲームを掲載しています。"
   ogTitle={SITE_NAME}
-  ogDescription="プログラマ nulltemp のポートフォリオサイトです。スキル、職務経歴、個人開発のWebサービスを掲載しています。"
+  ogDescription="プログラマ nulltemp のポートフォリオサイトです。スキル、職務経歴、個人開発のWebサービスとゲームを掲載しています。"
   ogType="profile"
   jsonLd={{
     "@type": "ProfilePage",
@@ -34,7 +34,8 @@ const posts = (await getPosts()).slice(0, LATEST_POSTS);
   <LinkSection />
   <SkillSection />
   <WorkSection />
-  <ServiceSection />
+  <ServiceSection kind="service" title="Service" />
+  <ServiceSection kind="game" title="Game" />
   {posts.length > 0 && <BlogSection posts={posts} />}
   <ContactSection />
 </SiteLayout>
