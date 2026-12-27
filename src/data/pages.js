@@ -1,4 +1,4 @@
-// サイトマップに載せるページの一覧。ブログの記事とカテゴリは src/content/blog/ から足す（src/pages/sitemap.xml.js）。
+// サイトマップに載せるページの一覧（/blog/ は公開する記事が 0 件のあいだ外す）。ブログの記事とカテゴリは src/content/blog/ から足す（src/pages/sitemap.xml.js）。
 // Node（UI テスト）からも読むので、ここでは .astro を import しない。
 export const pages = ["/", "/about/", "/blog/", "/privacy/"];
 

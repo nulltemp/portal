@@ -1,9 +1,17 @@
 import { test, expect } from "./fixtures.js";
-import services from "../../src/data/services.js";
+import services, { servicesOf } from "../../src/data/services.js";
 import links from "../../src/data/links.js";
 import { SITE_URL } from "../../src/data/site.js";
 
-const sections = ["profile", "link", "skill", "work", "service", "contact"];
+const sections = [
+  "profile",
+  "link",
+  "skill",
+  "work",
+  "service",
+  "game",
+  "contact"
+];
 
 // Skill 欄に操作できるものはない（portfolio#154）ので、欄にフォーカスしたあとの Tab は欄より後ろの本文の操作できるもの
 //（Works 欄の「以前の案件」）へ進む
@@ -157,20 +165,28 @@ test.describe("トップページ", () => {
     }
   });
 
-  test("Service 欄に全サービスが表示される", async ({ page }) => {
-    const serviceSection = page.locator("#service");
-    for (const service of services) {
-      await expect(
-        serviceSection.getByRole("heading", { name: service.title })
-      ).toBeVisible();
-      await expect(
-        serviceSection.locator(`a[href="${service.url}"][target="_blank"]`)
-      ).toBeVisible();
+  test("Service 欄にサービス、Game 欄にゲームが分かれて表示される（#6）", async ({
+    page
+  }) => {
+    for (const kind of ["service", "game"]) {
+      const items = servicesOf(kind);
+      expect(items.length).toBeGreaterThan(0);
+      const section = page.locator(`#${kind}`);
+      await expect(section.getByRole("heading", { level: 3 })).toHaveText(
+        items.map(({ title }) => title)
+      );
+      for (const { url } of items) {
+        await expect(
+          section.locator(`a[href="${url}"][target="_blank"]`)
+        ).toBeVisible();
+      }
     }
-    // サービスごとの紹介ページは廃止した（portfolio#97）
-    await expect(serviceSection.locator('a[href^="/services/"]')).toHaveCount(
-      0
+    // どちらの欄にも出ないものがない
+    expect(servicesOf("service").length + servicesOf("game").length).toBe(
+      services.length
     );
+    // サービスごとの紹介ページは廃止した（portfolio#97）
+    await expect(page.locator('main a[href^="/services/"]')).toHaveCount(0);
   });
 
   test("Works 欄の使用技術がすべて Skill 欄に同じ表記で載っている", async ({
@@ -250,7 +266,7 @@ test.describe("ナビゲーション", () => {
     const links = page.locator(
       '#nav-drawer a[href^="/#"], header a[href^="/#"]'
     );
-    await expect(links).toHaveCount(12);
+    await expect(links).toHaveCount(14);
     await expect(page.locator('a[href^="/#"][aria-current]')).toHaveCount(0);
   });
 
@@ -483,7 +499,7 @@ test.describe("ナビゲーション", () => {
 });
 
 test.describe("レイアウト", () => {
-  for (const width of [320, 360]) {
+  for (const width of [320, 360, 900, 1100]) {
     test(`幅 ${width}px でもサイト名が切れずに表示される`, async ({ page }) => {
       await page.setViewportSize({ width, height: 640 });
       await page.goto("/");

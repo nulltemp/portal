@@ -1,5 +1,6 @@
 import { defineConfig } from "astro/config";
 import cms from "./cms.js";
+import markdownProcessor from "./markdown.js";
 import { SITE_URL } from "./src/data/site.js";
 
 // https://docs.astro.build/ja/reference/configuration-reference/
@@ -16,6 +17,7 @@ export default defineConfig({
     assets: "assets"
   },
   markdown: {
+    processor: markdownProcessor,
     shikiConfig: {
       // 色は global.css で OS の設定に合わせて切り替える
       themes: {

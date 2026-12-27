@@ -9,8 +9,11 @@ export async function GET() {
   const newest = list => list.map(postDate).sort().at(-1);
   const categories = [...new Set(posts.map(post => post.data.category))];
 
+  // 記事が 0 件のあいだの /blog/ は noindex なので載せない（src/pages/blog/index.astro、#12）
+  const listed = pages.filter(path => path !== "/blog/" || posts.length > 0);
+
   const entries = [
-    ...pages.map(path => ({ path, date: lastModified(pageSources[path]) })),
+    ...listed.map(path => ({ path, date: lastModified(pageSources[path]) })),
     ...posts.map(post => ({ path: `/blog/${post.id}/`, date: postDate(post) })),
     ...categories.map(category => ({
       path: `/blog/category/${category}/`,

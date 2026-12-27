@@ -12,9 +12,9 @@ const {
   ogType = "website",
   // 構造化データ（schema.org）。@context は付けて出力する
   jsonLd,
-  // 検索結果に出さないページ（404）
+  // 検索結果に出さないページ（404 と、記事が 0 件のあいだの /blog/）
   noindex = false,
-  // AdSense を読み込むか。コンテンツのない 404 と、プライバシーポリシーでは読み込まない
+  // AdSense を読み込むか。コンテンツのない noindex のページと、プライバシーポリシーでは読み込まない
   ads = !noindex
 } = Astro.props;
 
@@ -27,6 +27,7 @@ const navItems = [
   { href: "/#skill", title: "Skill" },
   { href: "/#work", title: "Works" },
   { href: "/#service", title: "Service" },
+  { href: "/#game", title: "Game" },
   { href: "/blog/", title: "Blog" },
   { href: "/#contact", title: "Contact" }
 ];

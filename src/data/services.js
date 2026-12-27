@@ -1,8 +1,10 @@
-// トップの Service 欄と「このサイトについて」（/about/）で共有するデータ。
+// トップの Service 欄・Game 欄と「このサイトについて」（/about/）で共有するデータ。
+// kind が "game" のものは、サービスとは分けてゲームとして並べる（#6）。
 // id はブログの記事の service（関連するサービス）で使う。
-export default [
+const services = [
   {
     id: "coin-catching-game",
+    kind: "game",
     title: "コインキャッチゲーム",
     url: "https://coin-catching-game.nulltemp.com/",
     description:
@@ -10,6 +12,7 @@ export default [
   },
   {
     id: "life-game",
+    kind: "game",
     title: "ライフゲーム",
     url: "https://life-game-vue.nulltemp.com/",
     description:
@@ -17,6 +20,7 @@ export default [
   },
   {
     id: "dev-tools",
+    kind: "service",
     title: "デベロッパーツール",
     url: "https://dev-tools.nulltemp.com/",
     description:
@@ -24,6 +28,7 @@ export default [
   },
   {
     id: "jinro",
+    kind: "game",
     title: "だまって人狼",
     url: "https://jinro.nulltemp.com/",
     description:
@@ -31,9 +36,15 @@ export default [
   },
   {
     id: "proc-quest",
+    kind: "game",
     title: "proc-quest",
     url: "https://proc-quest.nulltemp.com/",
     description:
       "遊ぶたびに自動生成されるグラフ状のマップを進み、戦闘・町・ダンジョン・選択肢のあるイベントを経てボスを倒す、コマンド選択式のブラウザRPGです。英語と日本語で遊べます。"
   }
 ];
+
+export default services;
+
+export const servicesOf = kind =>
+  services.filter(service => service.kind === kind);
