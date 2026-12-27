@@ -336,6 +336,8 @@ main {
   padding: 26px 16px;
   font-size: 1.5rem;
   line-height: 1.4;
+  /* 記事のタイトルの長い英単語（関数名など）が、スマホの幅からはみ出さないようにする（#11） */
+  overflow-wrap: anywhere;
 }
 
 .card-text {
@@ -635,6 +637,13 @@ main {
   text-align: left;
 }
 
+/* スマホの幅では余白を詰め、短いコードが途中で折り返されにくくする（長いコードは折り返す、#11） */
+@media (max-width: 599px) {
+  .prose :is(th, td) {
+    padding: 8px 4px;
+  }
+}
+
 .prose thead th {
   font-weight: 500;
 }
@@ -649,10 +658,6 @@ main {
   border-radius: 4px;
   background: var(--chip);
   font-size: 0.875em;
-}
-
-.prose td > code {
-  white-space: nowrap;
 }
 
 .prose pre {

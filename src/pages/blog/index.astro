@@ -9,12 +9,14 @@ const posts = await getPosts();
 const title = "ブログ | nulltemp's portfolio";
 const description =
   "プログラマ nulltemp のブログです。個人開発の記録や、調べたことのメモを載せています。";
+// 公開する記事が 0 件のあいだは中身がないので、検索結果に出さず、広告も読み込まない（サイトマップからも外す、#12）
 ---
 
 <PageLayout
   title={title}
   description={description}
   heading="ブログ"
+  noindex={posts.length === 0}
   jsonLd={{
     "@type": "Blog",
     url: absoluteUrl("/blog/"),

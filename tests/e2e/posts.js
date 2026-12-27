@@ -19,7 +19,8 @@ export const posts = readdirSync(dir)
       path: `/blog/${file.replace(/\.md$/, "")}/`,
       title: field("title"),
       category: field("category"),
-      service: field("service")
+      service: field("service"),
+      draft: field("draft") === "true"
     };
   });
 

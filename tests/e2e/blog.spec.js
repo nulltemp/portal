@@ -67,6 +67,38 @@ test.describe("ブログ", () => {
     });
   }
 
+  // 見本の記事には、長いコードの入った表・脚注・チェックリストがある
+  test("記事の長いコードの表と長い英単語のタイトルが、スマホの幅に収まる", async ({
+    page
+  }) => {
+    await page.goto("/blog/markdown-sample/");
+    await expect(page.locator(".prose td > code").last()).toBeAttached();
+    await page.locator(".page-title").evaluate(title => {
+      title.textContent = "useExperimentalConcurrentRendering の使い方";
+    });
+    for (const width of [360, 412]) {
+      await page.setViewportSize({ width, height: 800 });
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth)
+      ).toBe(width);
+    }
+  });
+
+  test("脚注とチェックリストを日本語の名前で読み上げる", async ({ page }) => {
+    await page.goto("/blog/markdown-sample/");
+    await expect(
+      page.getByRole("heading", { level: 2, name: "脚注" })
+    ).toBeAttached();
+    await expect(
+      page.getByRole("link", { name: "脚注 1 の参照元に戻る", exact: true })
+    ).toBeVisible();
+    for (const name of ["済んだ項目", "npm test を実行する", "入れ子の項目"]) {
+      await expect(
+        page.getByRole("checkbox", { name, exact: true })
+      ).toBeVisible();
+    }
+  });
+
   // 下書きが本番に出ないことを、本番のブランチと同じ環境変数のビルドで確かめる
   test("本番のビルドに下書きと管理画面を含めない", async ({ isMobile }) => {
     test.skip(isMobile, "画面の幅によらないので 1 回だけ");
@@ -90,6 +122,18 @@ test.describe("ブログ", () => {
           "markdown-sample"
         );
       }
+      // 公開する記事が 0 件のあいだだけ、/blog/ を検索・広告・サイトマップの対象から外す（#12）
+      const empty = posts.every(post => post.draft);
+      const blog = readFileSync(join(outDir, "blog/index.html"), "utf8");
+      expect(blog.includes('<meta name="robots" content="noindex">')).toBe(
+        empty
+      );
+      expect(blog).toMatch(new RegExp(`const ads = ${!empty};`));
+      expect(
+        readFileSync(join(outDir, "sitemap.xml"), "utf8").includes(
+          `<loc>${SITE_URL}/blog/</loc>`
+        )
+      ).toBe(!empty);
     } finally {
       rmSync(outDir, { recursive: true, force: true });
     }
