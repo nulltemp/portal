@@ -41,6 +41,14 @@ const services = [
     url: "https://proc-quest.nulltemp.com/",
     description:
       "遊ぶたびに自動生成されるグラフ状のマップを進み、戦闘・町・ダンジョン・選択肢のあるイベントを経てボスを倒す、コマンド選択式のブラウザRPGです。英語と日本語で遊べます。"
+  },
+  {
+    id: "itineos",
+    kind: "service",
+    title: "Itineos",
+    url: "https://itineos.nulltemp.com/",
+    description:
+      "行きたい場所と移動手段から、Googleマップで開ける観光ルートを作るWebアプリです。気分を入力すると、AIがおすすめのスポットも提案します。日本語と英語で使えます。"
   }
 ];
 
