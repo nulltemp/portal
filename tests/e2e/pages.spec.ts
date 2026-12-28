@@ -1,10 +1,11 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { test, expect } from "./fixtures.js";
-import { pages } from "../../src/data/pages.js";
-import { SITE_HOST, SITE_URL } from "../../src/data/site.js";
-import services from "../../src/data/services.js";
-import { blogPaths } from "./posts.js";
+import type { Page } from "@playwright/test";
+import { test, expect } from "./fixtures.ts";
+import { pages } from "../../src/data/pages.ts";
+import { SITE_HOST, SITE_URL } from "../../src/data/site.ts";
+import services from "../../src/data/services.ts";
+import { blogPaths } from "./posts.ts";
 
 test.describe("プリレンダリング", () => {
   test("JavaScript なしでも本文が HTML に含まれている", async ({ browser }) => {
@@ -31,7 +32,7 @@ test.describe("404 ページ", () => {
     page
   }) => {
     const response = await page.goto("/no-such-page/");
-    expect(response.status()).toBe(404);
+    expect(response?.status()).toBe(404);
     await expect(
       page.getByRole("heading", { level: 1, name: "ページが見つかりません" })
     ).toBeVisible();
@@ -84,7 +85,7 @@ test("削除したサービス紹介ページの旧 URL を各サービスのサ
   };
   const serviceUrls = services.map(service => service.url);
   for (const [slug, url] of Object.entries(oldPages)) {
-    // 転送先は今も services.js に載っているサービスのサイト
+    // 転送先は今も services.ts に載っているサービスのサイト
     expect(serviceUrls).toContain(url);
     for (const from of [`/services/${slug}/`, `/services/${slug}`]) {
       expect(redirects.get(from)).toEqual({ to: url, status: "301" });
@@ -97,25 +98,27 @@ test("削除したサービス紹介ページの旧 URL を各サービスのサ
 test("_headers でセキュリティ関連のヘッダーと、ハッシュ付きファイルのキャッシュを指定する", () => {
   const text = readFileSync("dist/_headers", "utf8");
   // パスの行（インデントなし）ごとに、その下のインデントされたヘッダーをまとめる
-  const rules = new Map();
-  let current;
+  const rules = new Map<string, Map<string, string>>();
+  let current = "";
   for (const line of text.split("\n")) {
     if (!line.trim() || line.trim().startsWith("#")) continue;
     if (/^\s/.test(line)) {
       const [name, ...value] = line.trim().split(":");
-      rules.get(current).set(name.trim().toLowerCase(), value.join(":").trim());
+      rules
+        .get(current)!
+        .set(name.trim().toLowerCase(), value.join(":").trim());
     } else {
       current = line.trim();
       rules.set(current, new Map());
     }
   }
-  expect(Object.fromEntries(rules.get("/*"))).toEqual({
+  expect(Object.fromEntries(rules.get("/*")!)).toEqual({
     "x-content-type-options": "nosniff",
     "referrer-policy": "strict-origin-when-cross-origin",
     "x-frame-options": "DENY",
     "content-security-policy": "frame-ancestors 'none'"
   });
-  expect(Object.fromEntries(rules.get("/assets/*"))).toEqual({
+  expect(Object.fromEntries(rules.get("/assets/*")!)).toEqual({
     "cache-control": "public, max-age=31536000, immutable"
   });
   // HTML などハッシュの付かないファイルには、長いキャッシュを付けない
@@ -167,7 +170,7 @@ test.describe("構造化データ", () => {
       const json = await page
         .locator('script[type="application/ld+json"]')
         .textContent();
-      const data = JSON.parse(json);
+      const data = JSON.parse(json!);
       expect(data["@type"]).toBe(type);
       expect(data.url).toBe(
         await page.locator('link[rel="canonical"]').getAttribute("href")
@@ -185,12 +188,14 @@ test.describe("Google アナリティクス・AdSense", () => {
     /googletagmanager\.com|google-analytics\.com|googlesyndication\.com|doubleclick\.net/;
   for (const path of ["/", "/about/", "/blog/"]) {
     test(`本番以外のホスト名では ${path} で読み込まない`, async ({ page }) => {
-      const requested = [];
+      const requested: string[] = [];
       page.on("request", req => requested.push(req.url()));
       await page.goto(path);
       await page.waitForLoadState("load");
       expect(requested.filter(url => trackers.test(url))).toEqual([]);
-      expect(await page.evaluate(() => typeof window.gtag)).toBe("undefined");
+      expect(
+        await page.evaluate(() => typeof Reflect.get(window, "gtag"))
+      ).toBe("undefined");
     });
   }
 
@@ -198,8 +203,12 @@ test.describe("Google アナリティクス・AdSense", () => {
   test.afterEach(({ page }) => page.unrouteAll({ behavior: "ignoreErrors" }));
 
   // 本番の URL へのリクエストは手元の dist/ から返し、計測・広告のホストへは送らずに記録だけする
-  async function openAsProduction(page, baseURL, url) {
-    const requested = [];
+  async function openAsProduction(
+    page: Page,
+    baseURL: string | undefined,
+    url: string
+  ) {
+    const requested: string[] = [];
     await page.route(`${SITE_URL}/**`, async route => {
       const url = new URL(route.request().url());
       const response = await route.fetch({
@@ -225,7 +234,9 @@ test.describe("Google アナリティクス・AdSense", () => {
           ? ["www.googletagmanager.com"]
           : ["pagead2.googlesyndication.com", "www.googletagmanager.com"];
       await expect.poll(hosts).toEqual(expected);
-      expect(await page.evaluate(() => typeof window.gtag)).toBe("function");
+      expect(
+        await page.evaluate(() => typeof Reflect.get(window, "gtag"))
+      ).toBe("function");
     });
   }
 
@@ -257,7 +268,7 @@ test.describe("プライバシーポリシー", () => {
     await page.goto("/privacy/");
     await expect(
       page.getByRole("link", { name: "お問い合わせフォーム" })
-    ).toHaveAttribute("href", formUrl);
+    ).toHaveAttribute("href", formUrl!);
     await expect(
       page.locator("main").getByRole("link", { name: "このサイトについて" })
     ).toHaveAttribute("href", "/about/");
@@ -268,7 +279,7 @@ test.describe("プライバシーポリシー", () => {
     await page.goto("/privacy/");
     const hrefs = await page
       .locator("main a")
-      .evaluateAll(links => links.map(a => a.href));
+      .evaluateAll(links => links.map(a => (a as HTMLAnchorElement).href));
     const text = await page.locator("main").innerText();
     for (const { title, url } of services) {
       expect(hrefs, `${title} へのリンクがない`).not.toContain(url);
@@ -278,16 +289,16 @@ test.describe("プライバシーポリシー", () => {
   });
 });
 
-// URL は src/data/site.js の SITE_URL だけで変えられるようにしておく。ほかのファイルにドメイン名を直接書いていないことを見る
+// URL は src/data/site.ts の SITE_URL だけで変えられるようにしておく。ほかのファイルにドメイン名を直接書いていないことを見る
 test("サイトの URL を 1 か所で変えられる", async ({ request }) => {
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`);
   const files = readdirSync("src", { recursive: true, withFileTypes: true })
-    .filter(file => file.isFile() && /\.(astro|js|css)$/.test(file.name))
+    .filter(file => file.isFile() && /\.(astro|ts|css)$/.test(file.name))
     .map(file => join(file.parentPath, file.name));
-  // サブドメインのサービス（services.js）は別のサイトなので除く
+  // サブドメインのサービス（services.ts）は別のサイトなので除く
   const pattern = new RegExp(`(?<![\\w.-])${SITE_HOST.replaceAll(".", "\\.")}`);
   expect(
     files.filter(file => pattern.test(readFileSync(file, "utf8")))
-  ).toEqual([join("src", "data", "site.js")]);
+  ).toEqual([join("src", "data", "site.ts")]);
 });

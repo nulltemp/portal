@@ -29,7 +29,7 @@ PC の中だけで動く管理画面（Sveltia CMS）があります。GitHub �
 4. 本番に出してよくなったら「下書き」をオフにして保存する
 5. 変わったファイルを Git でコミットして push し、`main` に向けた PR を出す（管理画面は GitHub には送りません）
 
-画像は `public/images/blog/` に入ります。管理画面は開発サーバーにだけ付き、公開サイトには入りません（理由は `cms.js`）。
+画像は `public/images/blog/` に入ります。管理画面は開発サーバーにだけ付き、公開サイトには入りません（理由は `cms.ts`）。
 
 ### ファイルを直接書く
 
@@ -40,8 +40,8 @@ PC の中だけで動く管理画面（Sveltia CMS）があります。GitHub �
 title: 記事のタイトル
 description: 一覧と検索結果に出る短い説明
 date: 2026-12-25
-category: development   # src/data/categories.js のキー
-service: proc-quest     # 任意。関連するサービス（src/data/services.js の id）
+category: development   # src/data/categories.ts のキー
+service: proc-quest     # 任意。関連するサービス（src/data/services.ts の id）
 updated: 2026-12-31     # 任意。更新日
 draft: true             # 任意。true の間は本番に出ない
 ---
@@ -55,26 +55,27 @@ draft: true             # 任意。true の間は本番に出ない
 
 ## テスト
 
-UI テストは Playwright です（`tests/e2e/`）。テストのたびに `npm run build` と `npm run serve` が走り、書き出した `dist/` に対してデスクトップとモバイル（Pixel 7）で実行します。ポートは兄弟サイトの E2E と重ならない 4233 です。テストは `tests/e2e/fixtures.js` の `test`・`expect` を使い、外部への通信を止め、ページのエラーがあれば失敗にします。アクセシビリティの自動テスト（axe-core）も含みます。
+UI テストは Playwright です（`tests/e2e/`）。テストのたびに `npm run build` と `npm run serve` が走り、書き出した `dist/` に対してデスクトップとモバイル（Pixel 7）で実行します。ポートは兄弟サイトの E2E と重ならない 4233 です。テストは `tests/e2e/fixtures.ts` の `test`・`expect` を使い、外部への通信を止め、ページのエラーがあれば失敗にします。アクセシビリティの自動テスト（axe-core）も含みます。
 
 ```
 npx playwright install chromium   # 初回と、@playwright/test の版を上げたとき。ブラウザをダウンロードする
+npm run typecheck                 # 型チェック（astro check）。ビルドは型を見ない
 npm test                          # テストを実行
 npm run test:ui                   # Playwright の UI モードで実行
 ```
 
-GitHub Actions（`.github/workflows/ci.yml`）が PR と、`main` への push のたびに Lint（警告も失敗にする）とテストを実行します。
+GitHub Actions（`.github/workflows/ci.yml`）が PR と、`main` への push のたびに Lint（警告も失敗にする）・型チェック・テストを実行します。
 
 `@playwright/test` は入れたブラウザと版を合わせるため、正確な版で固定しています。
 
 ## ブランチ
 
 - `main` がデフォルトブランチです。作業の PR と Dependabot の更新 PR は `main` に向けて出し、CI が通ってからマージします。
-- `main` が Cloudflare Workers の本番のブランチです（`src/data/site.js` の `PRODUCTION_BRANCH`）。
+- `main` が Cloudflare Workers の本番のブランチです（`src/data/site.ts` の `PRODUCTION_BRANCH`）。
 
 ## サイトの URL を変えるとき
 
-`src/data/site.js` の `SITE_URL` だけを直します。canonical・OGP・サイトマップ・RSS・robots.txt・本文中のドメイン名・計測と広告を出すホスト名は、すべてここから決まります。`public/og.png` の絵にはドメイン名が入っているので、画像は作り直します。
+`src/data/site.ts` の `SITE_URL` だけを直します。canonical・OGP・サイトマップ・RSS・robots.txt・本文中のドメイン名・計測と広告を出すホスト名は、すべてここから決まります。`public/og.png` の絵にはドメイン名が入っているので、画像は作り直します。
 
 ## デプロイ
 

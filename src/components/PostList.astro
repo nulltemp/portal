@@ -1,5 +1,11 @@
 ---
 import PostMeta from "./PostMeta.astro";
+import type { Post } from "../lib/posts.ts";
+
+interface Props {
+  posts: Post[];
+  heading?: "h2" | "h3";
+}
 
 // heading は記事のタイトルの見出しレベル
 const { posts, heading: Heading = "h3" } = Astro.props;

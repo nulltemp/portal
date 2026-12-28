@@ -2,8 +2,8 @@
 import PageLayout from "../../layouts/PageLayout.astro";
 import CategoryNav from "../../components/CategoryNav.astro";
 import PostList from "../../components/PostList.astro";
-import { absoluteUrl } from "../../data/site.js";
-import { getPosts } from "../../lib/posts.js";
+import { absoluteUrl } from "../../data/site.ts";
+import { getPosts } from "../../lib/posts.ts";
 
 const posts = await getPosts();
 const title = "ブログ | nulltemp's portfolio";

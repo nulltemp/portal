@@ -1,10 +1,10 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
 import ExternalLink from "../components/ExternalLink.astro";
-import { servicesOf } from "../data/services.js";
-import person from "../data/person.js";
-import { findLink } from "../data/links.js";
-import { SITE_HOST, absoluteUrl } from "../data/site.js";
+import { servicesOf } from "../data/services.ts";
+import person from "../data/person.ts";
+import { findLink } from "../data/links.ts";
+import { SITE_HOST, absoluteUrl } from "../data/site.ts";
 
 // 「技術情報の発信」に載せるリンク。表示するテキストは URL からスキームと末尾のスラッシュを除いたもの
 const publishing = [
@@ -84,10 +84,12 @@ const description = `${SITE_HOST} の運営者情報と、このサイトの目�
       {SITE_HOST}
       のサブドメインで、次のWebサービスとゲームを公開しています。どれも登録不要・無料で、ブラウザからすぐに使えます。
     </p>
-    {[
-      { kind: "service", heading: "サービス" },
-      { kind: "game", heading: "ゲーム" }
-    ].map(({ kind, heading }) => (
+    {(
+      [
+        { kind: "service", heading: "サービス" },
+        { kind: "game", heading: "ゲーム" }
+      ] as const
+    ).map(({ kind, heading }) => (
       <>
         <h3>{heading}</h3>
         <ul>

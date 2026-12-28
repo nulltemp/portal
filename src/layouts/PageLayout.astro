@@ -1,6 +1,9 @@
 ---
 // 文章が中心のページ（このサイトについて・ブログ・404）の枠。見出しがそのページの h1 になる
+import type { ComponentProps } from "astro/types";
 import SiteLayout from "./SiteLayout.astro";
+
+type Props = ComponentProps<typeof SiteLayout> & { heading: string };
 
 const { heading, ...head } = Astro.props;
 ---

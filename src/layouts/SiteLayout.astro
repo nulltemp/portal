@@ -2,7 +2,18 @@
 // 全ページ共通の <head>・アプリバー・メニュー・フッター
 import "../styles/global.css";
 import Icon from "../components/Icon.astro";
-import { SITE_HOST, SITE_NAME, absoluteUrl } from "../data/site.js";
+import { SITE_HOST, SITE_NAME, absoluteUrl } from "../data/site.ts";
+
+interface Props {
+  title: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogType?: "website" | "profile" | "article";
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+  ads?: boolean;
+}
 
 const {
   title,
@@ -31,7 +42,8 @@ const navItems = [
   { href: "/blog/", title: "Blog" },
   { href: "/#contact", title: "Contact" }
 ];
-const current = href => (Astro.url.pathname === href ? "page" : undefined);
+const current = (href: string) =>
+  Astro.url.pathname === href ? "page" : undefined;
 ---
 
 <!doctype html>
@@ -109,26 +121,27 @@ const current = href => (Astro.url.pathname === href ? "page" : undefined);
       />
     )}
 
-    <!-- Google Analytics（gtag.js）と Google AdSense は本番のホスト名（site.js の SITE_URL）でだけ読み込む。
+    <!-- Google Analytics（gtag.js）と Google AdSense は本番のホスト名（site.ts の SITE_URL）でだけ読み込む。
          開発サーバー・UI テスト・Cloudflare Workers のプレビューは計測せず、広告も出さない。
          AdSense は ads が false のページ（404・プライバシーポリシー）でも読み込まない（portfolio#105） -->
     <script is:inline define:vars={{ productionHost: SITE_HOST, ads }}>
       /* global productionHost, ads */
       if (location.hostname === productionHost) {
         (function () {
-          var ga = document.createElement("script");
+          const ga = document.createElement("script");
           ga.async = true;
           ga.src = "https://www.googletagmanager.com/gtag/js?id=G-Z2N4Q3MS7Y";
           document.head.appendChild(ga);
           window.dataLayer = window.dataLayer || [];
           window.gtag = function () {
+            // eslint-disable-next-line prefer-rest-params -- gtag.js は arguments そのものを読む
             window.dataLayer.push(arguments);
           };
           window.gtag("js", new Date());
           window.gtag("config", "G-Z2N4Q3MS7Y");
 
           if (!ads) return;
-          var script = document.createElement("script");
+          const script = document.createElement("script");
           script.async = true;
           script.src =
             "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9346151537776034";
@@ -195,8 +208,8 @@ const current = href => (Astro.url.pathname === href ? "page" : undefined);
     </footer>
 
     <script>
-      const button = document.querySelector(".menu-button");
-      const drawer = document.querySelector("#nav-drawer");
+      const button = document.querySelector<HTMLButtonElement>(".menu-button")!;
+      const drawer = document.querySelector<HTMLDialogElement>("#nav-drawer")!;
       const links = [...drawer.querySelectorAll("a")];
 
       button.addEventListener("click", () => {
@@ -209,7 +222,7 @@ const current = href => (Astro.url.pathname === href ? "page" : undefined);
       drawer.addEventListener("click", event => {
         // 項目を選んだら閉じる（移動とフォーカスはブラウザに任せる）。
         // 中身は nav が覆っているので、dialog 自身のクリックは外側の幕を押したとき
-        if (event.target === drawer || event.target.closest("a")) {
+        if (event.target === drawer || (event.target as Element).closest("a")) {
           drawer.close();
         }
       });
@@ -221,7 +234,7 @@ const current = href => (Astro.url.pathname === href ? "page" : undefined);
           : [links.at(-1), links.at(0)];
         if (document.activeElement === from) {
           event.preventDefault();
-          to.focus();
+          to?.focus();
         }
       });
       // 開いたまま幅が広がる（タブレットを横に回すなど）とメニューボタンが消えるので、閉じて、
@@ -229,7 +242,7 @@ const current = href => (Astro.url.pathname === href ? "page" : undefined);
       matchMedia("(min-width: 900px)").addEventListener("change", event => {
         if (!event.matches || !drawer.open) return;
         drawer.close();
-        document.querySelector(".site-title a").focus();
+        document.querySelector<HTMLElement>(".site-title a")?.focus();
       });
     </script>
   </body>

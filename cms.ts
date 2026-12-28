@@ -1,8 +1,10 @@
+import type { IncomingMessage, ServerResponse } from "node:http";
+import type { AstroIntegration } from "astro";
 import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
-import categories from "./src/data/categories.js";
-import services from "./src/data/services.js";
-import { PRODUCTION_BRANCH } from "./src/data/site.js";
+import categories from "./src/data/categories.ts";
+import services from "./src/data/services.ts";
+import { PRODUCTION_BRANCH } from "./src/data/site.ts";
 
 // 記事を書く管理画面（Sveltia CMS）。npm run dev のときだけ http://127.0.0.1:4321/admin/ で開け、
 // PC の中のファイルを直接読み書きする。GitHub へのログインも鍵も使わない。
@@ -11,7 +13,7 @@ import { PRODUCTION_BRANCH } from "./src/data/site.js";
 // GA・AdSense のスクリプトからも読めてしまうため。astro:server:setup は開発サーバーでしか動かないので、
 // ビルドした dist/ には入らない（テストでも確かめている）
 
-// 項目は src/content.config.js のスキーマと揃える
+// 項目は src/content.config.ts のスキーマと揃える
 const config = {
   load_config_file: false,
   // 手元のフォルダーだけを使うので GitHub にはつながないが、バックエンドの指定は必須
@@ -103,7 +105,7 @@ const config = {
 // 動かさないよう、読み込み先を node_modules の同じファイル（/admin/cms/）に差し替える
 const packageDir = new URL("./node_modules/@sveltia/cms/", import.meta.url);
 const remote = /https:\/\/unpkg\.com\/@sveltia\/cms@[\d.]+\//g;
-const types = {
+const types: Record<string, string> = {
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".wasm": "application/wasm",
@@ -127,8 +129,12 @@ const html = `<!doctype html>
 </html>
 `;
 
-async function serve(req, res, next) {
-  const { pathname } = new URL(req.url, "http://localhost");
+async function serve(
+  req: IncomingMessage,
+  res: ServerResponse,
+  next: () => void
+) {
+  const { pathname } = new URL(req.url ?? "/", "http://localhost");
   if (pathname === "/admin/") {
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.end(html);
@@ -151,7 +157,7 @@ async function serve(req, res, next) {
   }
 }
 
-export default function cms() {
+export default function cms(): AstroIntegration {
   return {
     name: "cms",
     hooks: {

@@ -1,4 +1,4 @@
-// プロフィールのリンク（各サービスのアカウント）。トップの Link 欄、構造化データ（person.js）の sameAs、
+// プロフィールのリンク（各サービスのアカウント）。トップの Link 欄、構造化データ（person.ts）の sameAs、
 // 「このサイトについて」（/about/）の「技術情報の発信」で共有する。
 // アイコン画像は ビルドで扱うアセットなので、Node から読むテストでも使えるよう LinkSection.astro で id ごとに付ける。
 const links = [
@@ -22,7 +22,7 @@ const links = [
 export default links;
 
 // id のリンクを返す（無ければ例外）
-export function findLink(id) {
+export function findLink(id: string) {
   const link = links.find(link => link.id === id);
   if (!link) throw new Error(`Unknown link: ${id}`);
   return link;

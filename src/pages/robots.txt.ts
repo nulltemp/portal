@@ -1,4 +1,4 @@
-import { absoluteUrl } from "../data/site.js";
+import { absoluteUrl } from "../data/site.ts";
 
 export function GET() {
   return new Response(

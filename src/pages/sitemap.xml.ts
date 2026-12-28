@@ -1,12 +1,12 @@
-import { pages, pageSources } from "../data/pages.js";
-import { SITE_URL } from "../data/site.js";
-import { lastModified } from "../lib/lastModified.js";
-import { getPosts, isoDate } from "../lib/posts.js";
+import { pages, pageSources } from "../data/pages.ts";
+import { SITE_URL } from "../data/site.ts";
+import { lastModified } from "../lib/lastModified.ts";
+import { getPosts, isoDate, type Post } from "../lib/posts.ts";
 
 export async function GET() {
   const posts = await getPosts();
-  const postDate = post => isoDate(post.data.updated ?? post.data.date);
-  const newest = list => list.map(postDate).sort().at(-1);
+  const postDate = (post: Post) => isoDate(post.data.updated ?? post.data.date);
+  const newest = (list: Post[]) => list.map(postDate).sort().at(-1);
   const categories = [...new Set(posts.map(post => post.data.category))];
 
   // 記事が 0 件のあいだの /blog/ は noindex なので載せない（src/pages/blog/index.astro、#12）

@@ -5,6 +5,13 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      # @astrojs/check と typescript-eslint が TypeScript 7 に対応したら外して、手で上げる（#28）
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # Node のメジャー（.node-version・engines）と一緒に手で上げる
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       # マイナー・パッチ更新は1つの PR にまとめる。メジャー更新は個別の PR になる
       npm-minor-and-patch:

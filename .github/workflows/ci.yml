@@ -29,14 +29,18 @@ jobs:
       - run: npm ci
 
       # npm run lint は --fix 付きなので、CI では修正せずに検査だけする。prettier の警告も残さないよう、警告でも失敗にする（portfolio#131）
-      # 対象はリポジトリ全体（astro.config.js・eslint.config.js も含む。除外は eslint.config.js の ignores、portfolio#140）
+      # 対象はリポジトリ全体（astro.config.ts・eslint.config.js も含む。除外は eslint.config.js の ignores、portfolio#140）
       - name: Lint
         run: npx eslint --max-warnings 0 .
+
+      # astro check。TypeScript と .astro の型を検査する（ビルドは型を見ないので、ここでだけ分かる、#28）
+      - name: Type check
+        run: npm run typecheck
 
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
-      # playwright.config.js の webServer が npm run build してから dist/ を配信するので、ビルドの確認も兼ねる
+      # playwright.config.ts の webServer が npm run build してから dist/ を配信するので、ビルドの確認も兼ねる
       - name: Build and UI tests
         run: npm test
 
