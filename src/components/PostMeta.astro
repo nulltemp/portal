@@ -1,6 +1,10 @@
 ---
-import categories from "../data/categories.js";
-import { displayDate, isoDate } from "../lib/posts.js";
+import categories from "../data/categories.ts";
+import { displayDate, isoDate, type Post } from "../lib/posts.ts";
+
+interface Props {
+  post: Post;
+}
 
 const { post } = Astro.props;
 const { date, updated, category, draft } = post.data;

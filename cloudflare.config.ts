@@ -1,5 +1,5 @@
 import { defineConfig } from "cf/config";
-import { SITE_HOST } from "./src/data/site.js";
+import { SITE_HOST } from "./src/data/site.ts";
 
 // Cloudflare Workers の設定。サーバーのコードはなく、dist/ の静的ファイルだけを配信する
 export default defineConfig({

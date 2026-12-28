@@ -1,5 +1,5 @@
-import links from "./links.js";
-import { absoluteUrl } from "./site.js";
+import links from "./links.ts";
+import { absoluteUrl } from "./site.ts";
 
 // 運営者（nulltemp）の構造化データ（schema.org の Person）。
 // トップページの ProfilePage と /about/ の AboutPage の mainEntity で共有する。

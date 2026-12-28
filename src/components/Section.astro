@@ -1,4 +1,9 @@
 ---
+interface Props {
+  id: string;
+  title: string;
+}
+
 // トップページの 1 つの欄。ナビから移ったときに欄へフォーカスが移るよう tabindex を付ける（portfolio#155）
 const { id, title } = Astro.props;
 ---

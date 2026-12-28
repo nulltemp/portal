@@ -11,14 +11,17 @@
     "serve": "astro preview",
     "build": "astro build",
     "lint": "eslint --fix .",
+    "typecheck": "astro check",
     "test": "playwright test",
     "test:ui": "playwright test --ui"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "1.66.1",
     "@sveltia/cms": "5.23.0",
+    "@types/node": "^24.19.5",
     "cf": "^1.4.0",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
@@ -26,7 +29,9 @@
     "eslint-plugin-prettier": "^5.5.6",
     "globals": "^17.15.1",
     "prettier": "^3.10.1",
-    "prettier-plugin-astro": "^1.1.2"
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.1",

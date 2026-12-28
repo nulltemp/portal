@@ -1,7 +1,8 @@
-import { test, expect } from "./fixtures.js";
-import services, { servicesOf } from "../../src/data/services.js";
-import links from "../../src/data/links.js";
-import { SITE_URL } from "../../src/data/site.js";
+import { test, expect } from "./fixtures.ts";
+import type { Page } from "@playwright/test";
+import services, { servicesOf } from "../../src/data/services.ts";
+import links from "../../src/data/links.ts";
+import { SITE_URL } from "../../src/data/site.ts";
 
 const sections = [
   "profile",
@@ -15,7 +16,7 @@ const sections = [
 
 // Skill 欄に操作できるものはない（portfolio#154）ので、欄にフォーカスしたあとの Tab は欄より後ろの本文の操作できるもの
 //（Works 欄の「以前の案件」）へ進む
-async function expectFocusAfterSkill(page) {
+async function expectFocusAfterSkill(page: Page) {
   await expect(
     page.locator("main a[href]:focus, main summary:focus")
   ).toHaveCount(1);
@@ -24,8 +25,8 @@ async function expectFocusAfterSkill(page) {
       () =>
         !!(
           document
-            .getElementById("skill")
-            .compareDocumentPosition(document.activeElement) &
+            .getElementById("skill")!
+            .compareDocumentPosition(document.activeElement!) &
           Node.DOCUMENT_POSITION_FOLLOWING
         )
     )
@@ -168,7 +169,7 @@ test.describe("トップページ", () => {
   test("Service 欄にサービス、Game 欄にゲームが分かれて表示される（#6）", async ({
     page
   }) => {
-    for (const kind of ["service", "game"]) {
+    for (const kind of ["service", "game"] as const) {
       const items = servicesOf(kind);
       expect(items.length).toBeGreaterThan(0);
       const section = page.locator(`#${kind}`);
@@ -218,7 +219,7 @@ test.describe("トップページ", () => {
     const json = await page
       .locator('script[type="application/ld+json"]')
       .textContent();
-    expect(JSON.parse(json).mainEntity.sameAs).toEqual(urls);
+    expect(JSON.parse(json!).mainEntity.sameAs).toEqual(urls);
   });
 });
 
@@ -365,7 +366,7 @@ test.describe("ナビゲーション", () => {
     await expect(drawer.getByRole("link", { name: "Contact" })).toBeVisible();
 
     // ドロワーの外（幕）を押して閉じると false に戻る
-    const { width } = page.viewportSize();
+    const { width } = page.viewportSize()!;
     await page.mouse.click(width - 10, 300);
     await expect(button).toHaveAttribute("aria-expanded", "false");
   });
@@ -409,7 +410,7 @@ test.describe("ナビゲーション", () => {
     await expect(
       page.locator("#nav-drawer").getByRole("link", { name: "Profile" })
     ).toBeFocused();
-    const { width } = page.viewportSize();
+    const { width } = page.viewportSize()!;
     await page.mouse.click(width - 10, 300);
     await expect(button).toHaveAttribute("aria-expanded", "false");
     await expect(button).toBeFocused();
@@ -515,7 +516,7 @@ test.describe("レイアウト", () => {
   test("中身の少ないページでもフッターが縦に伸びない", async ({ page }) => {
     await page.goto("/this-page-does-not-exist/");
     const box = await page.locator(".site-footer").boundingBox();
-    expect(box.height).toBeLessThan(80);
+    expect(box!.height).toBeLessThan(80);
   });
 });
 
@@ -525,7 +526,7 @@ test.describe("アイコン", () => {
     isMobile
   }) => {
     test.skip(!isMobile, "モバイル幅のみ");
-    const requested = [];
+    const requested: string[] = [];
     page.on("request", req => requested.push(req.url()));
     await page.goto("/");
     await expect(page.locator(".menu-button svg path")).toHaveAttribute(
@@ -557,7 +558,7 @@ test.describe("アイコン", () => {
       const href = await page
         .locator(`link[rel="${rel}"]`)
         .getAttribute("href");
-      const res = await request.get(href);
+      const res = await request.get(href!);
       expect(res.status()).toBe(200);
       expect(res.headers()["content-type"]).toContain(contentType);
     }

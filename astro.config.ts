@@ -1,7 +1,7 @@
 import { defineConfig } from "astro/config";
-import cms from "./cms.js";
-import markdownProcessor from "./markdown.js";
-import { SITE_URL } from "./src/data/site.js";
+import cms from "./cms.ts";
+import markdownProcessor from "./markdown.ts";
+import { SITE_URL } from "./src/data/site.ts";
 
 // https://docs.astro.build/ja/reference/configuration-reference/
 export default defineConfig({

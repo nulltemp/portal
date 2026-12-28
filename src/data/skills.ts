@@ -1,4 +1,4 @@
-// トップページの Skill 欄の内容。Works 欄（works.js）の使用技術は、ここにも同じ表記で載せる
+// トップページの Skill 欄の内容。Works 欄（works.ts）の使用技術は、ここにも同じ表記で載せる
 export const skills = [
   {
     title: "Java",

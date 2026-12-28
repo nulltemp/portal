@@ -678,7 +678,7 @@ main {
   overflow-wrap: normal;
 }
 
-/* コードの色分け（astro.config.js の shikiConfig）を OS の配色に合わせる */
+/* コードの色分け（astro.config.ts の shikiConfig）を OS の配色に合わせる */
 .prose pre span {
   color: var(--shiki-light);
 }

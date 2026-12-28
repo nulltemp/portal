@@ -1,6 +1,11 @@
 ---
 import Section from "./Section.astro";
 import PostList from "./PostList.astro";
+import type { Post } from "../lib/posts.ts";
+
+interface Props {
+  posts: Post[];
+}
 
 const { posts } = Astro.props;
 ---

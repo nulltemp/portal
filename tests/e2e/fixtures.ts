@@ -9,11 +9,14 @@ export { expect };
 // - ページで起きた例外（pageerror）と、コンソールのエラーでテストを失敗させる。
 //   止めた外部への通信の「Failed to load resource」だけは除く
 // pageErrors は、意図的にエラーを起こすテストが確認後に空にできるよう公開している
-export const test = base.extend({
+export const test = base.extend<{
+  externalRequests: string[];
+  pageErrors: string[];
+}>({
   externalRequests: [
     async ({ page, baseURL }, use) => {
-      const requests = [];
-      const origin = new URL(baseURL).origin;
+      const requests: string[] = [];
+      const origin = new URL(baseURL!).origin;
       await page.route(
         url => url.origin !== origin,
         route => {

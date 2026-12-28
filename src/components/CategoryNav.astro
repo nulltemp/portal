@@ -1,9 +1,15 @@
 ---
-import categories from "../data/categories.js";
+import categories, { categoryIds, type Category } from "../data/categories.ts";
+import type { Post } from "../lib/posts.ts";
+
+interface Props {
+  posts: Post[];
+  current?: Category;
+}
 
 // posts は全カテゴリの記事。記事のあるカテゴリだけを並べる
 const { posts, current } = Astro.props;
-const used = Object.keys(categories).filter(category =>
+const used = categoryIds.filter(category =>
   posts.some(post => post.data.category === category)
 );
 const items = [

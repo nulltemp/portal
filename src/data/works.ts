@@ -1,5 +1,12 @@
+export interface Work {
+  title: string;
+  contents: string[];
+  period: string;
+  technologies: string[];
+}
+
 // トップページの Works 欄の案件。新しい順に並べる
-export const works = [
+export const works: Work[] = [
   {
     title: "SIer業務",
     contents: [

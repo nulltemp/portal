@@ -1,5 +1,7 @@
-import { getCollection } from "astro:content";
-import { PRODUCTION_BRANCH } from "../data/site.js";
+import { getCollection, type CollectionEntry } from "astro:content";
+import { PRODUCTION_BRANCH } from "../data/site.ts";
+
+export type Post = CollectionEntry<"blog">;
 
 // 下書き（draft: true）は、開発サーバーと Cloudflare Workers のプレビュー（本番以外のブランチ）と
 // SHOW_DRAFTS=1 を付けたビルド（UI テスト）でだけ出す。本番のビルドには含めない
@@ -16,16 +18,17 @@ export async function getPosts() {
     ({ data }) => showDrafts || !data.draft
   );
   return posts.sort(
-    (a, b) => b.data.date - a.data.date || a.id.localeCompare(b.id)
+    (a, b) =>
+      b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id)
   );
 }
 
 // 日付だけの値（2026-12-25）は UTC の 0 時として読まれるので、UTC のまま取り出す
-export function isoDate(date) {
+export function isoDate(date: Date) {
   return date.toISOString().slice(0, 10);
 }
 
-export function displayDate(date) {
+export function displayDate(date: Date) {
   const [year, month, day] = isoDate(date).split("-");
   return `${year}年${month}月${day}日`;
 }

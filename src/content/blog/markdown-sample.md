@@ -56,6 +56,6 @@ export function displayDate(date) {
 
 | すること        | コマンド                                                       | 補足                                                            |
 | --------------- | -------------------------------------------------------------- | --------------------------------------------------------------- |
-| テストを1つだけ | `npx playwright test tests/e2e/pages.spec.js --project=mobile` | `useExperimentalConcurrentRendering` のような長い名前も折り返す |
+| テストを1つだけ | `npx playwright test tests/e2e/pages.spec.ts --project=mobile` | `useExperimentalConcurrentRendering` のような長い名前も折り返す |
 
 [^1]: 脚注の文章は、記事の最後にまとめて表示します。

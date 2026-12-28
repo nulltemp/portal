@@ -3,9 +3,9 @@ import { render } from "astro:content";
 import PageLayout from "../../layouts/PageLayout.astro";
 import ExternalLink from "../../components/ExternalLink.astro";
 import PostMeta from "../../components/PostMeta.astro";
-import person from "../../data/person.js";
-import services from "../../data/services.js";
-import { getPosts, isoDate } from "../../lib/posts.js";
+import person from "../../data/person.ts";
+import services from "../../data/services.ts";
+import { getPosts, isoDate } from "../../lib/posts.ts";
 
 export async function getStaticPaths() {
   const posts = await getPosts();

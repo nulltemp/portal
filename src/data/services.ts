@@ -2,7 +2,17 @@
 // kind が "game" のものは、サービスとは分けてゲームとして並べる（#6）。
 // ライフゲームは、遊ぶものではなくシミュレーターなのでサービスに入れる（#29）。
 // id はブログの記事の service（関連するサービス）で使う。
-const services = [
+export type ServiceKind = "service" | "game";
+
+export interface Service {
+  id: string;
+  kind: ServiceKind;
+  title: string;
+  url: string;
+  description: string;
+}
+
+const services: Service[] = [
   {
     id: "coin-catching-game",
     kind: "game",
@@ -55,5 +65,5 @@ const services = [
 
 export default services;
 
-export const servicesOf = kind =>
+export const servicesOf = (kind: ServiceKind) =>
   services.filter(service => service.kind === kind);

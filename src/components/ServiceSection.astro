@@ -1,7 +1,12 @@
 ---
 import Section from "./Section.astro";
 import ExternalLink from "./ExternalLink.astro";
-import { servicesOf } from "../data/services.js";
+import { servicesOf, type ServiceKind } from "../data/services.ts";
+
+interface Props {
+  kind: ServiceKind;
+  title: string;
+}
 
 // Service 欄（kind="service"）と Game 欄（kind="game"）。欄の id は kind と同じ
 const { kind, title: sectionTitle } = Astro.props;

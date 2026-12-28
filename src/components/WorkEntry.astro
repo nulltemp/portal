@@ -1,6 +1,11 @@
 ---
 // Works 欄の案件 1 件。カードを重ねず、見出しと余白で区切る（portfolio#66）
 import Chips from "./Chips.astro";
+import type { Work } from "../data/works.ts";
+
+interface Props {
+  work: Work;
+}
 
 const { work } = Astro.props;
 ---

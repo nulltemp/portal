@@ -2,8 +2,8 @@
 import PageLayout from "../../../layouts/PageLayout.astro";
 import CategoryNav from "../../../components/CategoryNav.astro";
 import PostList from "../../../components/PostList.astro";
-import categories from "../../../data/categories.js";
-import { getPosts } from "../../../lib/posts.js";
+import categories, { type Category } from "../../../data/categories.ts";
+import { getPosts } from "../../../lib/posts.ts";
 
 // 記事のあるカテゴリだけページを作る
 export async function getStaticPaths() {
@@ -12,7 +12,7 @@ export async function getStaticPaths() {
   return [...used].map(category => ({ params: { category } }));
 }
 
-const { category } = Astro.params;
+const category = Astro.params.category as Category;
 const name = categories[category];
 const posts = await getPosts();
 ---

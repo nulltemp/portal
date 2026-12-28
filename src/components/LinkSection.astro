@@ -6,10 +6,10 @@ import github from "../assets/GitHub-Mark-120px-plus.png";
 import qiita from "../assets/qiita-favicon.png";
 import x from "../assets/x-logo.svg";
 import blog from "../assets/hatenablog-logo.svg";
-import links from "../data/links.js";
+import links from "../data/links.ts";
 
 // アイコン画像のあるリンク（無いものは共通のリンクアイコン）
-const images = { github, qiita, x, blog };
+const images: Record<string, ImageMetadata> = { github, qiita, x, blog };
 ---
 
 <Section id="link" title="Link">
