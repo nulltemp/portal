@@ -29,7 +29,7 @@ UI tests use Playwright ([playwright.config.js](playwright.config.js), specs in 
 
 CI is GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)): on PRs and pushes to `main` (pushes too, so the combination of PRs merged one after another is checked), on Node 24 (read from `.node-version`, which the Cloudflare Workers build also reads; `package.json` `engines` is `>=24`), it runs `npm ci`, ESLint without `--fix` and failing on warnings too (`npx eslint --max-warnings 0 .`, so Prettier's `prettier/prettier` warnings fail CI, portfolio#131; `.` covers the root config files such as `astro.config.js` and `eslint.config.js` too, with `dist/`, `playwright-report/`, `test-results/` and `blob-report/` in `eslint.config.js`'s `ignores`, portfolio#140), then `npm test` (which also covers the build). Failing runs upload `test-results/` (traces) as an artifact. Dependabot ([.github/dependabot.yml](.github/dependabot.yml)) opens monthly update PRs for npm (minor/patch grouped into one PR, majors separately) and GitHub Actions; merge them only after CI passes.
 
-Branches: `main` is the default branch and is Cloudflare Workers' production branch (`PRODUCTION_BRANCH` in [src/data/site.js](src/data/site.js), which decides where drafts are hidden). Work PRs target `main` and are merged after CI passes.
+Branches: `develop` is the default branch on GitHub. `main` is Cloudflare Workers' production branch (`PRODUCTION_BRANCH` in [src/data/site.js](src/data/site.js), which decides where drafts are hidden). Work PRs target `main` and are merged after CI passes.
 
 ## Architecture
 
