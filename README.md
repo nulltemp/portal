@@ -27,7 +27,7 @@ PC の中だけで動く管理画面（Sveltia CMS）があります。GitHub �
 2. 「ローカルリポジトリで作業」を押し、このリポジトリのフォルダーを選ぶ
 3. 「新規作成」で記事を書き、右の「スラッグ」に URL にする名前を入れて保存する。保存した記事は http://127.0.0.1:4321/blog/ で確かめられます
 4. 本番に出してよくなったら「下書き」をオフにして保存する
-5. 変わったファイルを Git でコミットして push し、`main` に向けた PR を出す（管理画面は GitHub には送りません）
+5. 変わったファイルを Git でコミットして push し、`develop` に向けた PR を出す（管理画面は GitHub には送りません）
 
 画像は `public/images/blog/` に入ります。管理画面は開発サーバーにだけ付き、公開サイトには入りません（理由は `cms.ts`）。
 
@@ -64,14 +64,15 @@ npm test                          # テストを実行
 npm run test:ui                   # Playwright の UI モードで実行
 ```
 
-GitHub Actions（`.github/workflows/ci.yml`）が PR と、`main` への push のたびに Lint（警告も失敗にする）・型チェック・テストを実行します。
+GitHub Actions（`.github/workflows/ci.yml`）が PR と、`develop`・`main` への push のたびに Lint（警告も失敗にする）・型チェック・テストを実行します。
 
 `@playwright/test` は入れたブラウザと版を合わせるため、正確な版で固定しています。
 
 ## ブランチ
 
-- `main` がデフォルトブランチです。作業の PR と Dependabot の更新 PR は `main` に向けて出し、CI が通ってからマージします。
-- `main` が Cloudflare Workers の本番のブランチです（`src/data/site.ts` の `PRODUCTION_BRANCH`）。
+- `develop` がデフォルトブランチです。作業の PR と Dependabot の更新 PR は `develop` に向けて出し、CI が通ってからマージします。
+- まとまったら `develop` → `main` の PR で本番に出します。`main` が Cloudflare Workers の本番のブランチです（`src/data/site.ts` の `PRODUCTION_BRANCH`）。
+- `develop` のプレビューには下書きの記事も表示されます。
 
 ## サイトの URL を変えるとき
 
