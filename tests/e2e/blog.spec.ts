@@ -3,6 +3,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, expect } from "./fixtures.ts";
+import { numberByDay } from "../../cms.ts";
 import { PRODUCTION_BRANCH, SITE_URL } from "../../src/data/site.ts";
 import services from "../../src/data/services.ts";
 import { posts } from "./posts.ts";
@@ -96,6 +97,19 @@ test.describe("ブログ", () => {
         page.getByRole("checkbox", { name, exact: true })
       ).toBeVisible();
     }
+  });
+
+  // @sveltia/cms を上げて差し替える場所が変わると、同じ日の 2 本目の URL が 2026-12-30-1-1 になる（#7）
+  test("管理画面で同じ日の記事に番号を付ける差し替えが効く", ({ isMobile }) => {
+    test.skip(isMobile, "画面の幅によらないので 1 回だけ");
+    const source = readFileSync(
+      "node_modules/@sveltia/cms/dist/sveltia-cms.js",
+      "utf8"
+    );
+    const patched = numberByDay(source);
+    const inserted = '.replace(/^(\\d{4}-\\d{2}-\\d{2})-1$/,"$1")';
+    expect(patched.split(inserted)).toHaveLength(2);
+    expect(patched.replace(inserted, "")).toBe(source);
   });
 
   // 下書きが本番に出ないことを、本番のブランチと同じ環境変数のビルドで確かめる
