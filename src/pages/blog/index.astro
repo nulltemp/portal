@@ -25,14 +25,10 @@ const description =
     inLanguage: "ja"
   }}
 >
-  <div class="card-text">
-    <CategoryNav posts={posts} />
-    {posts.length === 0 && <p>記事はまだありません。</p>}
-    <PostList posts={posts} heading="h2" />
-    <p class="more">
-      <a href="/rss.xml" class="plain-link">
-        RSS
-      </a>
-    </p>
-  </div>
+  <CategoryNav posts={posts} />
+  {posts.length === 0 && <p>記事はまだありません。</p>}
+  <PostList posts={posts} heading="h2" />
+  <p class="more">
+    <a href="/rss.xml">RSS</a>
+  </p>
 </PageLayout>

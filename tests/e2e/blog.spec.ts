@@ -8,14 +8,11 @@ import services from "../../src/data/services.ts";
 import { posts } from "./posts.ts";
 
 test.describe("ブログ", () => {
-  test("ナビから一覧へ移り、記事を開ける", async ({ page, isMobile }) => {
+  test("ナビから一覧へ移り、記事を開ける", async ({ page }) => {
     await page.goto("/");
-    if (isMobile) {
-      await page.getByRole("button", { name: "メニュー", exact: true }).click();
-    }
     await page
       .getByRole("navigation", { name: "メインナビゲーション" })
-      .getByRole("link", { name: "Blog" })
+      .getByRole("link", { name: "ブログ" })
       .click();
     await expect(page).toHaveURL(/\/blog\/$/);
     await expect(

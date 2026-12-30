@@ -1,8 +1,14 @@
 ---
-// 全ページ共通の <head>・アプリバー・メニュー・フッター
+// 全ページ共通の <head>・アプリバー・フッター（お問い合わせとプロフィールのリンク）
 import "../styles/global.css";
-import Icon from "../components/Icon.astro";
-import { SITE_HOST, SITE_NAME, absoluteUrl } from "../data/site.ts";
+import ExternalLink from "../components/ExternalLink.astro";
+import links from "../data/links.ts";
+import {
+  CONTACT_FORM_URL,
+  SITE_HOST,
+  SITE_NAME,
+  absoluteUrl
+} from "../data/site.ts";
 
 interface Props {
   title: string;
@@ -29,18 +35,11 @@ const {
   ads = !noindex
 } = Astro.props;
 
-const isHome = Astro.url.pathname === "/";
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const SiteName = isHome ? "h1" : "div";
 const navItems = [
-  { href: "/#profile", title: "Profile" },
-  { href: "/#link", title: "Link" },
-  { href: "/#skill", title: "Skill" },
-  { href: "/#work", title: "Works" },
-  { href: "/#service", title: "Service" },
-  { href: "/#game", title: "Game" },
-  { href: "/blog/", title: "Blog" },
-  { href: "/#contact", title: "Contact" }
+  { href: "/", title: "つくったもの" },
+  { href: "/blog/", title: "ブログ" },
+  { href: "/career/", title: "経歴" }
 ];
 const current = (href: string) =>
   Astro.url.pathname === href ? "page" : undefined;
@@ -55,15 +54,15 @@ const current = (href: string) =>
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="author" content="nulltemp" />
-    <!-- アプリバーの色（global.css の --app-bar）に合わせる -->
+    <!-- 背景の色（global.css の --background）に合わせる -->
     <meta
       name="theme-color"
-      content="#f5f5f5"
+      content="#ffffff"
       media="(prefers-color-scheme: light)"
     />
     <meta
       name="theme-color"
-      content="#272727"
+      content="#121318"
       media="(prefers-color-scheme: dark)"
     />
     {!noindex && (
@@ -107,7 +106,7 @@ const current = (href: string) =>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400..900&display=swap"
     />
 
     {jsonLd && (
@@ -157,93 +156,57 @@ const current = (href: string) =>
       本文へスキップ
     </a>
     <header class="app-bar">
-      <!-- 開閉の状態は aria-expanded で伝えるので、名前は開閉で変えない（portfolio#147） -->
-      <button
-        type="button"
-        class="menu-button"
-        aria-label="メニュー"
-        aria-expanded="false"
-        aria-controls="nav-drawer"
-      >
-        <Icon name="menu" />
-      </button>
-      <SiteName class="site-title">
-        <a href="/">nulltemp's Portfolio</a>
-      </SiteName>
-      <nav class="app-bar-nav" aria-label="メインナビゲーション">
-        {navItems.map(({ href, title }) => (
-          <a href={href} class="button" aria-current={current(href)}>
-            {title}
-          </a>
-        ))}
-      </nav>
-    </header>
-
-    <!-- スマホ幅のメニュー。dialog の showModal() が、後ろを操作できなくし、Escape で閉じ、閉じたらボタンにフォーカスを戻す（portfolio#150） -->
-    <dialog id="nav-drawer" aria-label="メニュー">
-      <nav aria-label="メインナビゲーション">
-        <ul>
+      <div class="container app-bar-inner">
+        <a href="/" class="site-title">
+          <img src="/favicon.svg" alt="" width="30" height="30" />
+          nulltemp
+        </a>
+        <nav class="app-bar-nav" aria-label="メインナビゲーション">
           {navItems.map(({ href, title }) => (
-            <li>
-              <a href={href} aria-current={current(href)}>
-                {title}
-              </a>
-            </li>
+            <a href={href} aria-current={current(href)}>
+              {title}
+            </a>
           ))}
-        </ul>
-      </nav>
-    </dialog>
+        </nav>
+      </div>
+    </header>
 
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
 
-    <footer class="site-footer">
-      <a href="/about/" class="button" aria-current={current("/about/")}>
-        このサイトについて
-      </a>
-      <a href="/privacy/" class="button" aria-current={current("/privacy/")}>
-        Privacy Policy
-      </a>
+    <!-- 各ページの「お問い合わせフォーム」のリンクは #contact に来る -->
+    <footer id="contact" class="site-footer" tabindex="-1">
+      <div class="container">
+        <div class="footer-contact">
+          <h2 class="section-title">感想や不具合の報告</h2>
+          <ExternalLink href={CONTACT_FORM_URL} class="contact-button">
+            お問い合わせフォーム
+          </ExternalLink>
+        </div>
+        <ul class="footer-links profile-links">
+          {links.map(({ title, url }) => (
+            <li>
+              <ExternalLink href={url} rel="me noopener noreferrer">
+                {title}
+              </ExternalLink>
+            </li>
+          ))}
+        </ul>
+        <ul class="footer-links">
+          <li>© nulltemp</li>
+          <li>
+            <a href="/about/" aria-current={current("/about/")}>
+              このサイトについて
+            </a>
+          </li>
+          <li>
+            <a href="/privacy/" aria-current={current("/privacy/")}>
+              プライバシーポリシー
+            </a>
+          </li>
+        </ul>
+      </div>
     </footer>
-
-    <script>
-      const button = document.querySelector<HTMLButtonElement>(".menu-button")!;
-      const drawer = document.querySelector<HTMLDialogElement>("#nav-drawer")!;
-      const links = [...drawer.querySelectorAll("a")];
-
-      button.addEventListener("click", () => {
-        drawer.showModal();
-        button.setAttribute("aria-expanded", "true");
-      });
-      drawer.addEventListener("close", () => {
-        button.setAttribute("aria-expanded", "false");
-      });
-      drawer.addEventListener("click", event => {
-        // 項目を選んだら閉じる（移動とフォーカスはブラウザに任せる）。
-        // 中身は nav が覆っているので、dialog 自身のクリックは外側の幕を押したとき
-        if (event.target === drawer || (event.target as Element).closest("a")) {
-          drawer.close();
-        }
-      });
-      // Tab をメニューの中で巡回させる
-      drawer.addEventListener("keydown", event => {
-        if (event.key !== "Tab") return;
-        const [from, to] = event.shiftKey
-          ? [links.at(0), links.at(-1)]
-          : [links.at(-1), links.at(0)];
-        if (document.activeElement === from) {
-          event.preventDefault();
-          to?.focus();
-        }
-      });
-      // 開いたまま幅が広がる（タブレットを横に回すなど）とメニューボタンが消えるので、閉じて、
-      // 見えているサイト名のリンクにフォーカスを移す（portfolio#161）。幅は global.css の @media と揃える
-      matchMedia("(min-width: 900px)").addEventListener("change", event => {
-        if (!event.matches || !drawer.open) return;
-        drawer.close();
-        document.querySelector<HTMLElement>(".site-title a")?.focus();
-      });
-    </script>
   </body>
 </html>

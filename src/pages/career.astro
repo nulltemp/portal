@@ -1,0 +1,77 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import WorkTimeline from "../components/WorkTimeline.astro";
+import {
+  skills,
+  otherBackendSkills,
+  otherFrontendSkills,
+  qualifications,
+  otherQualifications
+} from "../data/skills.ts";
+
+const skillGroups = [
+  { title: "フロントエンド", skills: otherFrontendSkills },
+  ...otherBackendSkills
+];
+const qualificationGroups = [
+  { title: "IT資格", items: qualifications },
+  { title: "その他資格", items: otherQualifications }
+];
+---
+
+<SiteLayout
+  title="経歴 | nulltemp's portfolio"
+  description="プログラマ nulltemp の職務経歴、使用技術、資格の一覧です。担当した案件を年表で掲載しています。"
+>
+  <section class="container page" aria-labelledby="career-works">
+    <h1 class="page-title">経歴</h1>
+    <h2 id="career-works" class="sr-only">
+      案件
+    </h2>
+    <p class="lead">案件を押すと、担当した内容と使った技術が開きます。</p>
+    <WorkTimeline />
+  </section>
+
+  <section class="band soft">
+    <div class="container">
+      <h2 class="section-title">スキル</h2>
+      <dl class="figures skill-years">
+        {skills.map(({ title, value }) => (
+          <div>
+            <dt>{title}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="skill-groups">
+        {skillGroups.map(({ title, skills }) => (
+          <div>
+            <h3>{title}</h3>
+            <p>{skills.join("、")}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <h2 class="section-title">資格</h2>
+      <div class="qualification-groups">
+        {qualificationGroups.map(({ title, items }) => (
+          <div>
+            <h3>{title}</h3>
+            <ul>
+              {items.map(({ name, date }) => (
+                <li>
+                  <span>{name}</span>
+                  <span class="qualification-date">{date}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</SiteLayout>

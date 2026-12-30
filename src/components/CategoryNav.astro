@@ -24,14 +24,10 @@ const items = [
 
 {used.length > 0 && (
   <nav aria-label="カテゴリ">
-    <ul class="chips category-nav">
+    <ul class="category-nav">
       {items.map(({ href, title, isCurrent }) => (
         <li>
-          <a
-            href={href}
-            class="chip"
-            aria-current={isCurrent ? "page" : undefined}
-          >
+          <a href={href} aria-current={isCurrent ? "page" : undefined}>
             {title}
           </a>
         </li>

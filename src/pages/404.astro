@@ -1,7 +1,6 @@
 ---
 // dist/404.html になり、Cloudflare Workers が存在しない URL にステータス 404 で返す
 import PageLayout from "../layouts/PageLayout.astro";
-import Icon from "../components/Icon.astro";
 ---
 
 <PageLayout
@@ -9,16 +8,10 @@ import Icon from "../components/Icon.astro";
   heading="ページが見つかりません"
   noindex
 >
-  <p class="card-text">
+  <p>
     お探しのページは、移動または削除されたか、URLが間違っている可能性があります。
   </p>
-  <p class="card-actions">
-    <a href="/" class="button tonal">
-      <Icon name="home" />
-      トップページへ
-    </a>
-    <a href="/#service" class="button">
-      サービス一覧
-    </a>
+  <p class="more">
+    <a href="/">トップページへ</a>
   </p>
 </PageLayout>
