@@ -1,6 +1,6 @@
 ---
 title: ブログを移転した
-description: ブログ移転
+description: ポートフォリオとブログを合体させた。Astroで作り直した感想も。
 date: 2026-12-29
 category: diary
 draft: false

@@ -29,6 +29,10 @@ test.describe("アクセシビリティ（axe）", () => {
         await page.goto(path);
         await page.waitForLoadState("networkidle");
         await expectTheme(page, colorScheme);
+        // 折りたたんだ案件（/career/）の中も調べる
+        await page.locator("details").evaluateAll(els => {
+          for (const el of els) (el as HTMLDetailsElement).open = true;
+        });
         const results = await new AxeBuilder({ page })
           .withTags(WCAG_TAGS)
           .analyze();
@@ -40,28 +44,5 @@ test.describe("アクセシビリティ（axe）", () => {
         expect(violations).toEqual([]);
       });
     }
-    // スマホ幅でメニューを開いた状態（portfolio#150）
-    test(`/ のメニューを開いた状態（${colorScheme}）に axe の違反がない`, async ({
-      page,
-      isMobile
-    }) => {
-      test.skip(!isMobile, "モバイル幅のみ");
-      await page.emulateMedia({ colorScheme });
-      await page.goto("/");
-      await page.waitForLoadState("networkidle");
-      await expectTheme(page, colorScheme);
-      await page.getByRole("button", { name: "メニュー", exact: true }).click();
-      await expect(
-        page.locator("#nav-drawer").getByRole("link", { name: "Profile" })
-      ).toBeFocused();
-      const results = await new AxeBuilder({ page })
-        .withTags(WCAG_TAGS)
-        .analyze();
-      const violations = results.violations.map(v => ({
-        id: v.id,
-        targets: v.nodes.map(node => node.target.join(" "))
-      }));
-      expect(violations).toEqual([]);
-    });
   }
 });

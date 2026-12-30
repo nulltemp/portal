@@ -1,29 +1,36 @@
 ---
 import { render } from "astro:content";
-import PageLayout from "../../layouts/PageLayout.astro";
-import ExternalLink from "../../components/ExternalLink.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import Icon from "../../components/Icon.astro";
 import PostMeta from "../../components/PostMeta.astro";
+import ServiceArt from "../../components/ServiceArt.astro";
 import person from "../../data/person.ts";
-import services from "../../data/services.ts";
-import { getPosts, isoDate } from "../../lib/posts.ts";
+import { getPosts, isoDate, serviceOf } from "../../lib/posts.ts";
 
 export async function getStaticPaths() {
   const posts = await getPosts();
-  return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
+  // 新しい順に並んでいるので、1 つ前が次の（新しい）記事
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[index - 1], older: posts[index + 1] }
+  }));
 }
 
-const { post } = Astro.props;
+const { post, newer, older } = Astro.props;
 const { title, description, date, updated } = post.data;
 const { Content } = await render(post);
-const service = services.find(({ id }) => id === post.data.service);
+const neighbors = [
+  { label: "次の記事", post: newer },
+  { label: "前の記事", post: older }
+].filter(neighbor => neighbor.post);
+const service = serviceOf(post);
 ---
 
-<PageLayout
+<SiteLayout
   title={`${title} | nulltemp's portfolio`}
   description={description}
   ogTitle={title}
   ogType="article"
-  heading={title}
   jsonLd={{
     "@type": "BlogPosting",
     url: new URL(Astro.url.pathname, Astro.site).href,
@@ -35,28 +42,53 @@ const service = services.find(({ id }) => id === post.data.service);
     author: person
   }}
 >
-  <article class="card-text">
-    <PostMeta post={post} />
-    <div class="prose">
-      <Content />
-    </div>
-    {service && (
-      <aside class="related-service" aria-labelledby="related-service">
-        <h2 id="related-service" class="section-entry-title">
-          関連するサービス
-        </h2>
+  <article>
+    {/* 関連するサービスのある記事は、見出しにその色と絵を使う */}
+    <header
+      class:list={["post-header", { "with-art": service }]}
+      style={
+        service && `background: ${service.background}; color: ${service.color}`
+      }
+    >
+      <div class:list={["container", { article: !service }]}>
+        <div class="post-header-text">
+          <PostMeta post={post} />
+          <h1 class="page-title">{title}</h1>
+        </div>
+        {service && <ServiceArt service={service} />}
+      </div>
+    </header>
+    <div class="container article post-body">
+      <div class="prose">
+        <Content />
+      </div>
+      {service && (
+        <aside class="related-service" aria-label="関連するサービス">
+          <a href={service.url} target="_blank" rel="noopener">
+            <ServiceArt service={service} />
+            <span class="related-service-text">
+              <span class="label">この記事のサービス</span>
+              <strong>
+                {service.title}
+                <Icon name="openInNew" />
+              </strong>
+              <span>{service.summary}</span>
+              <span class="sr-only">（新しいタブで開きます）</span>
+            </span>
+          </a>
+        </aside>
+      )}
+      <nav class="post-nav" aria-label="前後の記事">
+        {neighbors.map(({ label, post }) => (
+          <p>
+            <span class="label">{label}</span>
+            <a href={`/blog/${post!.id}/`}>{post!.data.title}</a>
+          </p>
+        ))}
         <p>
-          <ExternalLink href={service.url} class="plain-link">
-            {service.title}
-          </ExternalLink>
+          <a href="/blog/">記事の一覧へ</a>
         </p>
-        <p>{service.description}</p>
-      </aside>
-    )}
-    <p class="more">
-      <a href="/blog/" class="plain-link">
-        記事の一覧へ
-      </a>
-    </p>
+      </nav>
+    </div>
   </article>
-</PageLayout>
+</SiteLayout>

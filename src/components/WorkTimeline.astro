@@ -1,0 +1,81 @@
+---
+// 案件の年表。帯が期間を表し、案件を押すと担当内容と使用技術が開く。最初の案件だけ開いておく
+import Icon from "./Icon.astro";
+import { works } from "../data/works.ts";
+
+// 「2025年07月」を年の小数にする
+function toYear(text: string) {
+  const match = text.match(/^(\d{4})年(\d{2})月$/);
+  if (!match) throw new Error(`案件の期間を読めない: ${text}`);
+  return Number(match[1]) + (Number(match[2]) - 1) / 12;
+}
+
+const now = new Date();
+const today = now.getFullYear() + (now.getMonth() + 1) / 12;
+const spans = works.map(work => {
+  const [from, to] = work.period.split("～");
+  return {
+    work,
+    start: toYear(from),
+    // 終わりの月いっぱいまで。続いている案件は、ビルドした月まで
+    end: to ? toYear(to) + 1 / 12 : today,
+    ongoing: !to
+  };
+});
+const first = Math.floor(Math.min(...spans.map(({ start }) => start)));
+const last = Math.ceil(Math.max(...spans.map(({ end }) => end)));
+const percent = (years: number) =>
+  `${((years / (last - first)) * 100).toFixed(2)}%`;
+
+// 目盛りは 3 年ごと。右端からはみ出すものは出さない
+const ticks: number[] = [];
+for (let year = first; year <= last - 2; year += 3) ticks.push(year);
+---
+
+<div class="timeline">
+  <div class="timeline-row timeline-axis" aria-hidden="true">
+    <span class="timeline-label"></span>
+    <span class="timeline-track">
+      {ticks.map(year => (
+        <span style={`left: ${percent(year - first)}`}>{year}</span>
+      ))}
+    </span>
+  </div>
+  <ul>
+    {spans.map(({ work, start, end, ongoing }, index) => (
+      <li>
+        <details open={index === 0}>
+          <summary class="timeline-row">
+            <span class="timeline-label">
+              <Icon name="chevronDown" />
+              <span>
+                <h3>{work.title}</h3>
+                <span class="work-period">
+                  {work.period}
+                  {ongoing && "現在"}
+                </span>
+              </span>
+            </span>
+            <span class="timeline-track" aria-hidden="true">
+              <span
+                class:list={["timeline-bar", { ongoing }]}
+                style={`left: ${percent(start - first)}; width: ${percent(end - start)}`}
+              />
+            </span>
+          </summary>
+          <div class="work-detail">
+            <ul>
+              {work.contents.map(content => (
+                <li>{content}</li>
+              ))}
+            </ul>
+            <p>
+              <span class="sr-only">使用技術：</span>
+              {work.technologies.join("、")}
+            </p>
+          </div>
+        </details>
+      </li>
+    ))}
+  </ul>
+</div>

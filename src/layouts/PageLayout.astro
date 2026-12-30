@@ -1,5 +1,5 @@
 ---
-// 文章が中心のページ（このサイトについて・ブログ・404）の枠。見出しがそのページの h1 になる
+// 文章が中心のページ（このサイトについて・プライバシーポリシー・ブログの一覧・404）の枠。見出しがそのページの h1 になる
 import type { ComponentProps } from "astro/types";
 import SiteLayout from "./SiteLayout.astro";
 
@@ -9,10 +9,8 @@ const { heading, ...head } = Astro.props;
 ---
 
 <SiteLayout {...head}>
-  <div class="container">
-    <div class="card">
-      <h1 class="page-title">{heading}</h1>
-      <slot />
-    </div>
+  <div class="container narrow page">
+    <h1 class="page-title">{heading}</h1>
+    <slot />
   </div>
 </SiteLayout>

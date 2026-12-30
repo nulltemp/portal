@@ -5,7 +5,7 @@ export interface Work {
   technologies: string[];
 }
 
-// トップページの Works 欄の案件。新しい順に並べる
+// 経歴（/career/）の案件。新しい順に並べる。period は「2025年07月～2026年02月」の形で書き、続いている案件は「～」で終える（年表の帯の位置に使う）
 export const works: Work[] = [
   {
     title: "SIer業務",

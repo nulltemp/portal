@@ -1,6 +1,5 @@
-// プロフィールのリンク（各サービスのアカウント）。トップの Link 欄、構造化データ（person.ts）の sameAs、
+// プロフィールのリンク（各サービスのアカウント）。全ページのフッター、構造化データ（person.ts）の sameAs、
 // 「このサイトについて」（/about/）の「技術情報の発信」で共有する。
-// アイコン画像は ビルドで扱うアセットなので、Node から読むテストでも使えるよう LinkSection.astro で id ごとに付ける。
 const links = [
   { id: "github", title: "GitHub", url: "https://github.com/nulltemp" },
   { id: "qiita", title: "Qiita", url: "https://qiita.com/nulltemp" },

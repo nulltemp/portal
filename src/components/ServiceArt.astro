@@ -1,0 +1,27 @@
+---
+// 作品の絵（src/assets/services/{id}.svg）。飾りなので alt は空にし、地の色は services.ts の background で敷く
+import type { Service } from "../data/services.ts";
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/services/*.svg",
+  { eager: true }
+);
+const image = images[`../assets/services/${service.id}.svg`];
+if (!image) {
+  throw new Error(`作品の絵がない: src/assets/services/${service.id}.svg`);
+}
+---
+
+<img
+  src={image.default.src}
+  alt=""
+  width="420"
+  height="250"
+  class="service-art"
+  style={`background: ${service.background}`}
+/>

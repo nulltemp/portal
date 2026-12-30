@@ -1,24 +1,29 @@
 ---
 import PostMeta from "./PostMeta.astro";
-import type { Post } from "../lib/posts.ts";
+import ServiceArt from "./ServiceArt.astro";
+import { serviceOf, type Post } from "../lib/posts.ts";
 
 interface Props {
   posts: Post[];
   heading?: "h2" | "h3";
 }
 
-// heading は記事のタイトルの見出しレベル
+// heading は記事のタイトルの見出しレベル。タイトルのリンクは、行全体を押せるように広げてある（global.css）
 const { posts, heading: Heading = "h3" } = Astro.props;
+const items = posts.map(post => ({ post, service: serviceOf(post) }));
 ---
 
-{posts.map(post => (
-  <article class="section-entry">
-    <Heading class="section-entry-title">
-      <a href={`/blog/${post.id}/`} class="plain-link">
-        {post.data.title}
-      </a>
-    </Heading>
-    <PostMeta post={post} />
-    <p class="post-description">{post.data.description}</p>
-  </article>
-))}
+<ul class="post-list">
+  {items.map(({ post, service }) => (
+    <li class="post-item">
+      <div class="post-item-text">
+        <PostMeta post={post} />
+        <Heading class="post-item-title">
+          <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+        </Heading>
+        <p class="post-description">{post.data.description}</p>
+      </div>
+      {service && <ServiceArt service={service} />}
+    </li>
+  ))}
+</ul>

@@ -258,16 +258,16 @@ test.describe("プライバシーポリシー", () => {
   test("お問い合わせフォームと運営者情報（/about/）へのリンクがある", async ({
     page
   }) => {
-    // お問い合わせフォームの URL は、トップページの Contact と同じもの
+    // お問い合わせフォームの URL は、全ページのフッターと同じもの
     await page.goto("/");
     const formUrl = await page
-      .getByRole("link", { name: "お問い合わせフォームを開く" })
+      .getByRole("link", { name: "お問い合わせフォーム" })
       .getAttribute("href");
     expect(formUrl).toMatch(/^https:\/\/docs\.google\.com\/forms\//);
 
     await page.goto("/privacy/");
     await expect(
-      page.getByRole("link", { name: "お問い合わせフォーム" })
+      page.locator("main").getByRole("link", { name: "お問い合わせフォーム" })
     ).toHaveAttribute("href", formUrl!);
     await expect(
       page.locator("main").getByRole("link", { name: "このサイトについて" })

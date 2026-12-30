@@ -1,0 +1,38 @@
+---
+// トップの「つくったもの」。作品ごとの色と絵のパネルを、すき間なく並べる
+import Icon from "./Icon.astro";
+import ServiceArt from "./ServiceArt.astro";
+import services from "../data/services.ts";
+
+const kinds = { service: "ツール", game: "ゲーム" };
+---
+
+<section id="works" aria-labelledby="works-title" tabindex="-1">
+  <h2 id="works-title" class="sr-only">
+    つくったもの
+  </h2>
+  <ul class="service-tiles">
+    {services.map(service => (
+      <li>
+        <a
+          href={service.url}
+          target="_blank"
+          rel="noopener"
+          class="service-tile"
+          style={`background: ${service.background}; color: ${service.color}`}
+        >
+          <ServiceArt service={service} />
+          <span class="service-tile-text">
+            <span class="service-kind">
+              {kinds[service.kind]}
+              <Icon name="openInNew" />
+            </span>
+            <strong class="service-title">{service.title}</strong>
+            <span class="service-summary">{service.summary}</span>
+            <span class="sr-only">（新しいタブで開きます）</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

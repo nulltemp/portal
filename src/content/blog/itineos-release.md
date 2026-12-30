@@ -1,6 +1,6 @@
 ---
 title: 観光ルート生成サービス作成
-description: 観光ルート生成サービス作成
+description: 行きたい場所と気分から観光ルートを生成するサービスを公開した。
 date: 2026-12-28
 category: development
 service: itineos

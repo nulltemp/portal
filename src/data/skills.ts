@@ -1,4 +1,11 @@
-// トップページの Skill 欄の内容。Works 欄（works.ts）の使用技術は、ここにも同じ表記で載せる
+// トップページの「仕事での経験」
+export const experiences = [
+  { title: "バックエンド", value: "5年以上" },
+  { title: "フロントエンド", value: "2年程度" },
+  { title: "その他インフラ等", value: "必要に応じて" }
+];
+
+// 経歴（/career/）の「スキル」の内容。案件（works.ts）の使用技術は、ここにも同じ表記で載せる
 export const skills = [
   {
     title: "Java",
@@ -31,7 +38,7 @@ export const otherBackendSkills = [
     ]
   },
   {
-    title: "Framework",
+    title: "フレームワーク",
     skills: [
       "Spring Framework",
       "Jersey",
@@ -42,7 +49,7 @@ export const otherBackendSkills = [
     ]
   },
   {
-    title: "Test",
+    title: "テスト",
     skills: ["JUnit", "Spock", "Jest", "Playwright"]
   },
   {
@@ -54,7 +61,7 @@ export const otherBackendSkills = [
     skills: ["Sequelize", "MyBatis", "Doma", "Hibernate", "JPA", "Prisma"]
   },
   {
-    title: "Others",
+    title: "その他",
     skills: [
       "ShellScript",
       "PDF",
