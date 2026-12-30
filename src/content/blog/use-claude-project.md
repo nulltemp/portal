@@ -1,6 +1,6 @@
 ---
 title: Claude Projectsを利用する
-description: Claude Projectsの利用
+description: いくつかのプロジェクトで使ってみた印象。
 date: 2026-12-29
 category: tech
 draft: false

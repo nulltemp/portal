@@ -10,7 +10,7 @@ export const PRODUCTION_BRANCH = "main";
 
 export const SITE_NAME = "nulltemp's portfolio";
 
-// お問い合わせの Google フォーム。Contact 欄とプライバシーポリシーで使う
+// お問い合わせの Google フォーム。全ページのフッターとプライバシーポリシーで使う
 export const CONTACT_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSdDA-fXdX0pxWWJZY6KDD15joN2WCk6xoF1G3VnKciYL3uVKA/viewform";
 

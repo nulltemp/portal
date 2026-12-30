@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import services from "../data/services.ts";
 import { PRODUCTION_BRANCH } from "../data/site.ts";
 
 export type Post = CollectionEntry<"blog">;
@@ -31,4 +32,9 @@ export function isoDate(date: Date) {
 export function displayDate(date: Date) {
   const [year, month, day] = isoDate(date).split("-");
   return `${year}年${month}月${day}日`;
+}
+
+// 記事に関連するサービス（無ければ undefined）
+export function serviceOf(post: Post) {
+  return services.find(({ id }) => id === post.data.service);
 }

@@ -1,17 +1,13 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-import ProfileSection from "../components/ProfileSection.astro";
-import LinkSection from "../components/LinkSection.astro";
-import SkillSection from "../components/SkillSection.astro";
-import WorkSection from "../components/WorkSection.astro";
-import ServiceSection from "../components/ServiceSection.astro";
-import BlogSection from "../components/BlogSection.astro";
-import ContactSection from "../components/ContactSection.astro";
+import PostList from "../components/PostList.astro";
+import ServiceTiles from "../components/ServiceTiles.astro";
+import { experiences } from "../data/skills.ts";
 import person from "../data/person.ts";
 import { SITE_NAME, absoluteUrl } from "../data/site.ts";
 import { getPosts } from "../lib/posts.ts";
 
-// Blog 欄に並べる新着記事の数。記事が無いあいだは欄ごと出さない
+// 「ブログ」に並べる新着記事の数。記事が無いあいだは欄ごと出さない
 const LATEST_POSTS = 3;
 const posts = (await getPosts()).slice(0, LATEST_POSTS);
 ---
@@ -30,12 +26,43 @@ const posts = (await getPosts()).slice(0, LATEST_POSTS);
     mainEntity: person
   }}
 >
-  <ProfileSection />
-  <LinkSection />
-  <SkillSection />
-  <WorkSection />
-  <ServiceSection kind="service" title="Service" />
-  <ServiceSection kind="game" title="Game" />
-  {posts.length > 0 && <BlogSection posts={posts} />}
-  <ContactSection />
+  <div class="container intro">
+    <h1 class="intro-name">nulltemp</h1>
+    <p class="intro-text">
+      プログラマのnulltempです。
+      <br />
+      ゲームとWebツールを作っています。
+    </p>
+  </div>
+
+  <ServiceTiles />
+
+  {posts.length > 0 && (
+    <section id="blog" class="band" tabindex="-1">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">ブログ</h2>
+          <a href="/blog/">記事をすべて見る</a>
+        </div>
+        <PostList posts={posts} />
+      </div>
+    </section>
+  )}
+
+  <section class="band soft">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">仕事での経験</h2>
+        <a href="/career/">経歴とスキルを見る</a>
+      </div>
+      <dl class="figures">
+        {experiences.map(({ title, value }) => (
+          <div>
+            <dt>{title}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
 </SiteLayout>

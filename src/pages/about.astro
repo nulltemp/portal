@@ -42,7 +42,7 @@ const description = `${SITE_HOST} の運営者情報と、このサイトの目�
     mainEntity: person
   }}
 >
-  <div class="card-text prose">
+  <div class="prose">
     <p>
       {SITE_HOST} は、プログラマの nulltemp
       が個人で運営しているサイトです。自分のスキルや職務経歴を紹介するポートフォリオと、個人で開発したWebサービスの公開を目的としています。
@@ -69,13 +69,13 @@ const description = `${SITE_HOST} の運営者情報と、このサイトの目�
         <tr>
           <th>連絡先</th>
           <td>
-            <a href="/#contact">お問い合わせフォーム</a>
+            <a href="#contact">お問い合わせフォーム</a>
           </td>
         </tr>
       </tbody>
     </table>
     <p>
-      スキル・資格・職務経歴の詳細は、<a href="/#profile">トップページ</a>
+      スキル・資格・職務経歴の詳細は、<a href="/career/">経歴</a>
       に掲載しています。
     </p>
 
@@ -118,13 +118,13 @@ const description = `${SITE_HOST} の運営者情報と、このサイトの目�
       このサイトは Astro
       で作り、各ページを静的なHTMLとして書き出して、Cloudflare Workers
       で公開しています。JavaScript
-      はスマートフォンのメニューなどにしか使っていないので、表示が速く、検索エンジンにも内容が伝わりやすい構成です。
+      はアクセス解析と広告にしか使っていないので、表示が速く、検索エンジンにも内容が伝わりやすい構成です。
     </p>
 
     <h2>お問い合わせ</h2>
     <p>
       サイトや各サービスについてのご質問、不具合のご報告、ご要望は、
-      <a href="/#contact">お問い合わせフォーム</a>
+      <a href="#contact">お問い合わせフォーム</a>
       からお送りください。個人で運営しているため、お返事にお時間をいただく場合や、内容によってはお答えできない場合があります。
     </p>
 

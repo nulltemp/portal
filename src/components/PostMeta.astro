@@ -19,7 +19,5 @@ const { date, updated, category, draft } = post.data;
       <time datetime={isoDate(updated)}>{displayDate(updated)}</time>）
     </span>
   )}
-  <a href={`/blog/category/${category}/`} class="plain-link">
-    {categories[category]}
-  </a>
+  <a href={`/blog/category/${category}/`}>{categories[category]}</a>
 </p>
