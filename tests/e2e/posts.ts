@@ -16,10 +16,12 @@ export const posts = readdirSync(dir)
       return value;
     };
     return {
+      id: file.replace(/\.md$/, ""),
       path: `/blog/${file.replace(/\.md$/, "")}/`,
       title: field("title"),
       category: field("category"),
       service: field("service"),
+      date: new Date(field("date")),
       draft: field("draft") === "true"
     };
   });
