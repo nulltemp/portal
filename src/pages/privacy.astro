@@ -1,5 +1,6 @@
 ---
 // 当サイトのことだけを書く。各サービスは、それぞれのサイトに自前のプライバシーポリシーを持つ。
+// Cloudflare Web Analytics は、Cloudflare が配信時に差し込む（このリポジトリにスクリプトはない。#21）
 // GA・AdSense などの外部サービスに送る情報や、ブラウザに保存するデータを変えたら、本文と最終更新日を見直す
 import PageLayout from "../layouts/PageLayout.astro";
 import ExternalLink from "../components/ExternalLink.astro";
@@ -44,6 +45,19 @@ import {
       Googleによるデータの取り扱いについては、
       <ExternalLink href="https://policies.google.com/technologies/partner-sites">
         Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用
+      </ExternalLink>
+      をご確認ください。
+    </p>
+    <p>
+      また、表示速度の改善とアクセス状況の把握のために、Cloudflareによるアクセス解析ツール「Cloudflare
+      Web
+      Analytics」を利用しています。ページの表示速度のほか、閲覧されたページ、参照元、国、ブラウザ・OS・端末の種類などの情報を収集します。
+    </p>
+    <p>
+      Cloudflare Web
+      Analyticsは、Cookieやブラウザの保存領域を使用しません。IPアドレスは通信の際にCloudflareが受け取りますが、最寄りのデータセンターで破棄され、データベースやログには保存されません。詳しくは、
+      <ExternalLink href="https://developers.cloudflare.com/speed/observatory/rum-beacon/">
+        Cloudflareによる計測の説明（英語）
       </ExternalLink>
       をご確認ください。
     </p>
@@ -100,7 +114,7 @@ import {
     <p class="policy-dates">
       制定日：2026年10月24日
       <br />
-      最終更新日：2026年12月12日
+      最終更新日：2026年12月31日
     </p>
   </div>
 </PageLayout>
