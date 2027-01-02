@@ -6,6 +6,7 @@ import { test, expect } from "./fixtures.ts";
 import { numberByDay } from "../../cms.ts";
 import { PRODUCTION_BRANCH, SITE_URL } from "../../src/data/site.ts";
 import services from "../../src/data/services.ts";
+import { newestFirst } from "../../src/lib/postOrder.ts";
 import { posts } from "./posts.ts";
 
 test.describe("ブログ", () => {
@@ -66,6 +67,55 @@ test.describe("ブログ", () => {
       }
     });
   }
+
+  // 同じ日の記事は、管理画面の付ける番号が大きいほど新しい（#39）
+  test("同じ日の記事は番号の大きいほうを新しいとみなす", ({ isMobile }) => {
+    test.skip(isMobile, "画面の幅によらないので 1 回だけ");
+    const sorted = [
+      ["2026-12-31-1", "2026-12-31"],
+      ["2026-12-31-10", "2026-12-31"],
+      ["2026-12-30-3", "2026-12-30"],
+      ["2027-01-01-1", "2027-01-01"],
+      ["2026-12-31-2", "2026-12-31"]
+    ]
+      .map(([id, date]) => ({ id, data: { date: new Date(date) } }))
+      .sort(newestFirst);
+    expect(sorted.map(({ id }) => id)).toEqual([
+      "2027-01-01-1",
+      "2026-12-31-10",
+      "2026-12-31-2",
+      "2026-12-31-1",
+      "2026-12-30-3"
+    ]);
+  });
+
+  test("一覧・RSS・前後の記事のリンクが新しい順に並ぶ", async ({
+    page,
+    request
+  }) => {
+    const paths = posts
+      .map(({ id, path, date }) => ({ id, path, data: { date } }))
+      .sort(newestFirst)
+      .map(({ path }) => path);
+
+    await page.goto("/blog/");
+    const links = page.locator("main h2 a");
+    expect(
+      await links.evaluateAll(list => list.map(a => a.getAttribute("href")))
+    ).toEqual(paths);
+
+    const rss = await (await request.get("/rss.xml")).text();
+    const inRss = [...rss.matchAll(/<link>([^<]+\/blog\/[^<]+)<\/link>/g)];
+    expect(inRss.map(([, url]) => url)).toEqual(
+      paths.map(path => `${SITE_URL}${path}`)
+    );
+
+    await page.goto(paths[1]);
+    const neighbor = (label: string) =>
+      page.locator(".post-nav p", { hasText: label }).locator("a");
+    await expect(neighbor("次の記事")).toHaveAttribute("href", paths[0]);
+    await expect(neighbor("前の記事")).toHaveAttribute("href", paths[2]);
+  });
 
   // 見本の記事には、長いコードの入った表・脚注・チェックリストがある
   test("記事の長いコードの表と長い英単語のタイトルが、スマホの幅に収まる", async ({
